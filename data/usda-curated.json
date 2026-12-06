@@ -1,0 +1,154 @@
+[
+	{
+		"fdcId": 173177,
+		"query": "whey protein powder isolate",
+		"description_en": "Beverages, Whey protein powder isolate",
+		"name": "Whey protein isolado, pó",
+		"group": "Outros alimentos industrializados",
+		"reviewed": false
+	},
+	{
+		"fdcId": 173180,
+		"query": "whey protein concentrate",
+		"description_en": "Beverages, Protein powder whey based",
+		"name": "Whey protein concentrado, pó",
+		"group": "Outros alimentos industrializados",
+		"reviewed": false
+	},
+	{
+		"fdcId": 330137,
+		"query": "yogurt greek plain nonfat",
+		"description_en": "Yogurt, Greek, plain, nonfat",
+		"name": "Iogurte grego, natural, desnatado",
+		"group": "Leite e derivados",
+		"reviewed": false
+	},
+	{
+		"fdcId": 2259794,
+		"query": "yogurt greek plain whole milk",
+		"description_en": "Yogurt, Greek, plain, whole milk",
+		"name": "Iogurte grego, natural, integral",
+		"group": "Leite e derivados",
+		"reviewed": false
+	},
+	{
+		"fdcId": 173417,
+		"query": "cheese cottage lowfat",
+		"description_en": "Cheese, cottage, lowfat, 1% milkfat",
+		"name": "Queijo cottage, light",
+		"group": "Leite e derivados",
+		"reviewed": false
+	},
+	{
+		"fdcId": 168917,
+		"query": "quinoa cooked",
+		"description_en": "Quinoa, cooked",
+		"name": "Quinoa, cozida",
+		"group": "Cereais e derivados",
+		"reviewed": false
+	},
+	{
+		"fdcId": 168874,
+		"query": "quinoa uncooked",
+		"description_en": "Quinoa, uncooked",
+		"name": "Quinoa, crua",
+		"group": "Cereais e derivados",
+		"reviewed": false
+	},
+	{
+		"fdcId": 170554,
+		"query": "chia seeds dried",
+		"description_en": "Seeds, chia seeds, dried",
+		"name": "Chia, semente",
+		"group": "Nozes e sementes",
+		"reviewed": false
+	},
+	{
+		"fdcId": 2262075,
+		"query": "flaxseed",
+		"description_en": "Flaxseed, ground",
+		"name": "Linhaça, semente",
+		"group": "Nozes e sementes",
+		"reviewed": false
+	},
+	{
+		"fdcId": 171646,
+		"query": "granola",
+		"description_en": "Cereals ready-to-eat, granola, homemade",
+		"name": "Granola",
+		"group": "Cereais e derivados",
+		"reviewed": false
+	},
+	{
+		"fdcId": 2346411,
+		"query": "blueberries raw",
+		"description_en": "Blueberries, raw",
+		"name": "Mirtilo (blueberry), cru",
+		"group": "Frutas e derivados",
+		"reviewed": false
+	},
+	{
+		"fdcId": 170273,
+		"query": "chocolate dark 70-85% cacao solids",
+		"description_en": "Chocolate, dark, 70-85% cacao solids",
+		"name": "Chocolate amargo, 70-85% cacau",
+		"group": "Produtos açucarados",
+		"reviewed": false
+	},
+	{
+		"fdcId": 2257045,
+		"query": "almond milk unsweetened",
+		"description_en": "Almond milk, unsweetened, plain, refrigerated",
+		"name": "Bebida de amêndoa, sem açúcar",
+		"group": "Bebidas (alcoólicas e não alcoólicas)",
+		"reviewed": false
+	},
+	{
+		"fdcId": 168872,
+		"query": "oat bran raw",
+		"description_en": "Oat bran, raw",
+		"name": "Farelo de aveia",
+		"group": "Cereais e derivados",
+		"reviewed": false
+	},
+	{
+		"fdcId": 172183,
+		"query": "egg white raw fresh",
+		"description_en": "Egg, white, raw, fresh",
+		"name": "Ovo, clara, crua",
+		"group": "Ovos e derivados",
+		"reviewed": false
+	},
+	{
+		"fdcId": 170250,
+		"query": "rice cakes brown rice plain",
+		"description_en": "Snacks, rice cakes, brown rice, plain, unsalted",
+		"name": "Biscoito de arroz integral",
+		"group": "Cereais e derivados",
+		"reviewed": false
+	},
+	{
+		"fdcId": 174289,
+		"query": "hummus commercial",
+		"description_en": "Hummus, commercial",
+		"name": "Homus",
+		"group": "Leguminosas e derivados",
+		"reviewed": false
+	},
+	{
+		"fdcId": 174572,
+		"query": "turkey breast deli",
+		"description_en": "Turkey breast, low salt, prepackaged or deli, luncheon meat",
+		"name": "Peito de peru, fatiado",
+		"group": "Carnes e derivados",
+		"reviewed": false
+	},
+	{
+		"fdcId": 172470,
+		"query": "peanut butter smooth style with salt",
+		"description_en": "Peanut butter, smooth style, without salt",
+		"name": "Pasta de amendoim, cremosa",
+		"group": "Leguminosas e derivados",
+		"reviewed": false
+	}
+]

@@ -1,0 +1,20 @@
+# busca em inglês no USDA ; nome em português ; grupo (mesmos grupos da TACO)
+whey protein powder isolate ; Whey protein isolado, pó ; Outros alimentos industrializados
+whey protein concentrate ; Whey protein concentrado, pó ; Outros alimentos industrializados
+peanut butter smooth style with salt ; Pasta de amendoim, cremosa ; Leguminosas e derivados
+yogurt greek plain nonfat ; Iogurte grego, natural, desnatado ; Leite e derivados
+yogurt greek plain whole milk ; Iogurte grego, natural, integral ; Leite e derivados
+cheese cottage lowfat ; Queijo cottage, light ; Leite e derivados
+quinoa cooked ; Quinoa, cozida ; Cereais e derivados
+quinoa uncooked ; Quinoa, crua ; Cereais e derivados
+chia seeds dried ; Chia, semente ; Nozes e sementes
+flaxseed ; Linhaça, semente ; Nozes e sementes
+granola ; Granola ; Cereais e derivados
+blueberries raw ; Mirtilo (blueberry), cru ; Frutas e derivados
+chocolate dark 70-85% cacao solids ; Chocolate amargo, 70-85% cacau ; Produtos açucarados
+almond milk unsweetened ; Bebida de amêndoa, sem açúcar ; Bebidas (alcoólicas e não alcoólicas)
+oat bran raw ; Farelo de aveia ; Cereais e derivados
+egg white raw fresh ; Ovo, clara, crua ; Ovos e derivados
+rice cakes brown rice plain ; Biscoito de arroz integral ; Cereais e derivados
+hummus commercial ; Homus ; Leguminosas e derivados
+turkey breast deli ; Peito de peru, fatiado ; Carnes e derivados

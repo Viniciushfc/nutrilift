@@ -1,0 +1,117 @@
+code;unit;plural;grams;ibge
+TACO-489;unidade;unidades;45;Ovo de galinha|Cru(a)|Unidade
+TACO-488;unidade;unidades;45;Ovo de galinha|Cozido(a)|Unidade
+TACO-490;unidade;unidades;50;Ovo de galinha|Frito(a)|Unidade
+TACO-485;unidade;unidades;10;Ovo de codorna|Cru(a)|Unidade
+TACO-53;unidade;unidades;50;Pão de sal|Não se aplica|Unidade
+TACO-52;fatia;fatias;25;Pão de forma industrializado de qualquer marca|Não se aplica|Fatia
+TACO-48;fatia;fatias;25;Pão integral|Não se aplica|Fatia
+TACO-50;fatia;fatias;25;Pão de forma industrializado de qualquer marca|Não se aplica|Fatia
+TACO-51;fatia;fatias;25;Pão de forma industrializado de qualquer marca|Não se aplica|Fatia
+TACO-140;unidade;unidades;20;Pão de queijo|Não se aplica|Unidade
+TACO-13;unidade;unidades;5;Biscoito salgado|Não se aplica|Unidade
+TACO-533;pedaço;pedaços;135;Cuscuz|Não se aplica|Pedaço
+TACO-551;unidade;unidades;50;Tapioca de goma|Não se aplica|Unidade
+TACO-7;colher de sopa;colheres de sopa;15;Aveia em flocos|Não se aplica|Colher de sopa
+TACO-1;colher de sopa;colheres de sopa;20;Arroz integral|Não se aplica|Colher de sopa
+TACO-1;colher de servir;colheres de servir;63;Arroz integral|Não se aplica|Colher de arroz/servir
+TACO-3;colher de sopa;colheres de sopa;25;Arroz (polido, parboilizado)|Não se aplica|Colher de sopa
+TACO-3;colher de servir;colheres de servir;45;Arroz (polido, parboilizado)|Não se aplica|Colher de arroz/servir
+TACO-3;escumadeira;escumadeiras;85;Arroz (polido, parboilizado)|Não se aplica|Escumadeira
+TACO-5;colher de sopa;colheres de sopa;25;Arroz (polido, parboilizado)|Não se aplica|Colher de sopa
+TACO-5;colher de servir;colheres de servir;45;Arroz (polido, parboilizado)|Não se aplica|Colher de arroz/servir
+TACO-5;escumadeira;escumadeiras;85;Arroz (polido, parboilizado)|Não se aplica|Escumadeira
+TACO-561;concha;conchas;140;Feijão (preto, mulatinho, roxo, rosinha, etc.)|Não se aplica|Concha
+TACO-561;colher de sopa;colheres de sopa;17;Feijão (preto, mulatinho, roxo, rosinha, etc.)|Não se aplica|Colher de sopa
+TACO-567;concha;conchas;140;Feijão (preto, mulatinho, roxo, rosinha, etc.)|Não se aplica|Concha
+TACO-567;colher de sopa;colheres de sopa;17;Feijão (preto, mulatinho, roxo, rosinha, etc.)|Não se aplica|Colher de sopa
+TACO-565;concha;conchas;140;Feijão (preto, mulatinho, roxo, rosinha, etc.)|Não se aplica|Concha
+TACO-569;concha;conchas;140;Feijão (preto, mulatinho, roxo, rosinha, etc.)|Não se aplica|Concha
+TACO-571;concha;conchas;140;Feijão (preto, mulatinho, roxo, rosinha, etc.)|Não se aplica|Concha
+TACO-573;concha;conchas;140;Feijão (preto, mulatinho, roxo, rosinha, etc.)|Não se aplica|Concha
+TACO-563;concha;conchas;140;Feijão de corda|Não se aplica|Concha
+TACO-88;unidade;unidades;355;Batata-doce|Cozido(a)|Unidade
+TACO-88;fatia;fatias;70;Batata-doce|Cozido(a)|Fatia
+TACO-88;colher de sopa;colheres de sopa;42;Batata-doce|Cozido(a)|Colher de sopa
+TACO-91;unidade;unidades;140;Batata-inglesa|Cozido(a)|Unidade
+TACO-91;colher de sopa;colheres de sopa;30;Batata-inglesa|Cozido(a)|Colher de sopa
+TACO-93;colher de servir;colheres de servir;50;Batata-inglesa|Frito(a)|Colher de arroz/servir
+TACO-129;pedaço;pedaços;100;Mandioca|Cozido(a)|Pedaço
+TACO-129;colher de sopa;colheres de sopa;30;Mandioca|Cozido(a)|Colher de sopa
+TACO-109;unidade;unidades;100;Cenoura|Cozido(a)|Unidade
+TACO-109;colher de sopa;colheres de sopa;25;Cenoura|Cozido(a)|Colher de sopa
+TACO-110;unidade;unidades;120;Cenoura|Cru(a)|Unidade
+TACO-110;colher de sopa (ralada);colheres de sopa (ralada);12;Cenoura|Cru(a)|Colher de sopa
+TACO-157;unidade;unidades;100;Tomate|Não se aplica|Unidade
+TACO-157;fatia;fatias;15;Tomate|Não se aplica|Fatia
+TACO-182;unidade;unidades;75;Banana (ouro, prata, d´água, da terra, etc.)|Cru(a)|Unidade
+TACO-179;unidade;unidades;75;Banana (ouro, prata, d´água, da terra, etc.)|Cru(a)|Unidade
+TACO-178;unidade;unidades;75;Banana (ouro, prata, d´água, da terra, etc.)|Cru(a)|Unidade
+TACO-180;unidade;unidades;75;Banana (ouro, prata, d´água, da terra, etc.)|Cru(a)|Unidade
+TACO-221;unidade;unidades;150;Maçã|Não se aplica|Unidade
+TACO-222;unidade;unidades;150;Maçã|Não se aplica|Unidade
+TACO-208;unidade;unidades;180;Laranja (pera, seleta, lima, da terra, etc.)|Não se aplica|Unidade
+TACO-210;unidade;unidades;180;Laranja (pera, seleta, lima, da terra, etc.)|Não se aplica|Unidade
+TACO-212;unidade;unidades;180;Laranja (pera, seleta, lima, da terra, etc.)|Não se aplica|Unidade
+TACO-214;unidade;unidades;180;Laranja (pera, seleta, lima, da terra, etc.)|Não se aplica|Unidade
+TACO-216;unidade;unidades;180;Laranja (pera, seleta, lima, da terra, etc.)|Não se aplica|Unidade
+TACO-209;copo americano;copos americanos;150;Laranja (pera, seleta, lima, da terra, etc.)|Não se aplica|Copo americano
+TACO-211;copo americano;copos americanos;150;Laranja (pera, seleta, lima, da terra, etc.)|Não se aplica|Copo americano
+TACO-213;copo americano;copos americanos;150;Laranja (pera, seleta, lima, da terra, etc.)|Não se aplica|Copo americano
+TACO-215;copo americano;copos americanos;150;Laranja (pera, seleta, lima, da terra, etc.)|Não se aplica|Copo americano
+TACO-217;copo americano;copos americanos;150;Laranja (pera, seleta, lima, da terra, etc.)|Não se aplica|Copo americano
+TACO-251;unidade;unidades;135;Tangerina|Não se aplica|Unidade
+TACO-226;unidade;unidades;310;Mamão|Não se aplica|Unidade
+TACO-225;fatia;fatias;170;Mamão|Não se aplica|Fatia
+TACO-235;fatia;fatias;200;Melancia|Não se aplica|Fatia
+TACO-236;fatia;fatias;90;Melão|Não se aplica|Fatia
+TACO-239;unidade;unidades;12;Morango|Não se aplica|Unidade
+TACO-197;unidade;unidades;170;Goiaba|Não se aplica|Unidade
+TACO-200;unidade;unidades;170;Goiaba|Não se aplica|Unidade
+TACO-207;unidade;unidades;94;Kiwi|Não se aplica|Unidade
+TACO-172;unidade;unidades;42;Ameixa|Não se aplica|Unidade
+TACO-163;colher de sopa;colheres de sopa;45;Abacate|Não se aplica|Colher de sopa
+TACO-164;fatia;fatias;75;Abacaxi|Não se aplica|Fatia
+TACO-458;copo americano;copos americanos;150;Leite de vaca integral|Não se aplica|Copo americano
+TACO-458;copo médio;copos médios;240;Leite de vaca integral|Não se aplica|Copo médio
+TACO-457;copo americano;copos americanos;150;Leite de vaca desnatado|Não se aplica|Copo americano
+TACO-457;copo médio;copos médios;240;Leite de vaca desnatado|Não se aplica|Copo médio
+TACO-459;colher de sopa;colheres de sopa;16;Leite em pó integral|Não se aplica|Colher de sopa
+TACO-448;pote;potes;200;Iogurte natural|Não se aplica|Pote
+TACO-463;fatia;fatias;20;Queijo muçarela|Não se aplica|Fatia
+TACO-467;fatia;fatias;15;Queijo prato|Não se aplica|Fatia
+TACO-468;colher de sopa;colheres de sopa;30;Requeijão|Não se aplica|Colher de sopa
+TACO-261;colher de chá;colheres de chá;8;Manteiga com ou sem sal|Não se aplica|Colher de chá
+TACO-261;colher de sopa;colheres de sopa;32;Manteiga com ou sem sal|Não se aplica|Colher de sopa
+TACO-262;colher de chá;colheres de chá;8;Manteiga com ou sem sal|Não se aplica|Colher de chá
+TACO-262;colher de sopa;colheres de sopa;32;Manteiga com ou sem sal|Não se aplica|Colher de sopa
+TACO-263;colher de chá;colheres de chá;8;Margarina com ou sem sal|Não se aplica|Colher de chá
+TACO-264;colher de chá;colheres de chá;8;Margarina com ou sem sal|Não se aplica|Colher de chá
+TACO-265;colher de chá;colheres de chá;8;Margarina com ou sem sal|Não se aplica|Colher de chá
+TACO-266;colher de chá;colheres de chá;8;Margarina com ou sem sal|Não se aplica|Colher de chá
+TACO-260;colher de sopa;colheres de sopa;8;Azeite de oliva|Não se aplica|Colher de sopa
+TACO-272;colher de sopa;colheres de sopa;8;Óleo de soja|Não se aplica|Colher de sopa
+TACO-507;colher de sopa;colheres de sopa;15;Mel|Não se aplica|Colher de sopa
+TACO-507;colher de chá;colheres de chá;3;Mel|Não se aplica|Colher de chá
+TACO-494;colher de chá;colheres de chá;5;Açúcar|Não se aplica|Colher de chá
+TACO-494;colher de sopa;colheres de sopa;24;Açúcar|Não se aplica|Colher de sopa
+TACO-492;colher de chá;colheres de chá;5;Açúcar|Não se aplica|Colher de chá
+TACO-492;colher de sopa;colheres de sopa;24;Açúcar|Não se aplica|Colher de sopa
+TACO-493;colher de sopa;colheres de sopa;19;Açúcar mascavo|Não se aplica|Colher de sopa
+TACO-471;copo americano;copos americanos;150;Café|Não se aplica|Copo americano
+TACO-471;xícara de chá;xícaras de chá;200;Café|Não se aplica|Xícara de chá
+TACO-409;filé;filés;100;Filé de frango|Cru(a)|Filé
+TACO-408;filé;filés;100;Filé de frango|Cozido(a)|Filé
+TACO-408;colher de sopa (desfiado);colheres de sopa (desfiado);20;Filé de frango|Cozido(a)|Colher de sopa
+TACO-410;filé;filés;100;Filé de frango|Grelhado(a)/brasa/chur-|Filé
+TACO-401;filé;filés;140;Filé de frango|Empanado(a)/à milanesa|Filé
+TACO-396;coxa;coxas;55;Frango em pedaços|Assado(a)|Pedaço
+TACO-398;coxa;coxas;55;Frango em pedaços|Cozido(a)|Pedaço
+TACO-277;colher de sopa;colheres de sopa;16;Atum em conserva|Não se aplica|Colher de sopa
+TACO-319;unidade;unidades;41,5;Sardinha em conserva|Não se aplica|Unidade
+TACO-438;fatia;fatias;15;Presunto|Não se aplica|Fatia
+TACO-439;fatia;fatias;15;Presunto|Não se aplica|Fatia
+TACO-557;colher de sopa;colheres de sopa;17;Amendoim (em grão) (in natura )|Não se aplica|Colher de sopa
+TACO-558;colher de sopa;colheres de sopa;17;Amendoim (em grão) (in natura )|Não se aplica|Colher de sopa
+TACO-588;unidade;unidades;2,5;Castanha de caju|Não se aplica|Unidade
+TACO-589;unidade;unidades;4;Castanha-do-pará|Não se aplica|Unidade
