@@ -18,7 +18,7 @@ O MVP entrega:
 4. **Rotina de treino semanal** (exercícios por dia da semana, do catálogo ou personalizados) em que se marca o que foi feito, mais séries fora do plano no dia, com histórico e volume semanal.
 5. **Coach IA** (plugável) que aconselha e sugere alimentos coerentes com a dieta e o objetivo.
 
-**Fora do MVP:** rede social, integração com wearables, leitor de código de barras, notificações push, planos de treino prontos (o usuário monta o próprio), registro offline de refeições.
+**Fora do MVP:** rede social, integração com wearables, leitor de código de barras, notificações push, planos de treino prontos (o usuário monta o próprio).
 
 ---
 
@@ -571,7 +571,10 @@ Gráficos: SVG próprio (barras e linha simples), sem biblioteca de gráficos no
 
 - Manifest: `name: "Nutrilift"`, `short_name: "Nutrilift"`, `theme_color: #222326`, `background_color: #222326`, `display: standalone`, `lang: pt-BR`, ícones da §9.3.
 - Service worker nativo (`src/service-worker/index.ts`): precache dos assets versionados (cache primeiro); páginas, `__data.json` e `GET /api/foods` em _network-first_ (cada resposta ok vai para o cache). Sem rede: devolve a cópia salva; navegação para página nunca vista recebe uma página "Sem internet" (503). O logout apaga todos os caches.
-- Offline no MVP = leitura do que já foi visto. O layout `(app)` mostra "Sem internet…" (`online` de `svelte/reactivity/window`). Registro offline com fila de sincronização: pós-MVP.
+- O cache de `__data.json` ignora o parâmetro `x-sveltekit-invalidated`, para que o preload e a navegação usem a mesma cópia.
+- Online, o layout `(app)` pré-carrega (`preloadData`) Hoje, as refeições e o treino do dia, a dieta e a rotina dos 7 dias, o histórico de treinos e o Progresso, para tudo isso abrir sem internet. Ao abrir offline, `invalidateAll()` troca os dados do HTML salvo pelos `__data.json` mais novos.
+- "Comi", "Fiz" (`CheckToggle`) e "Adicionar série" do treino do dia sempre vão para uma fila de ações no `localStorage` (`#lib/state/offline.svelte.ts`: caminho, ação e campos do formulário; marcar e desmarcar o mesmo item ficam só com o último estado). Hoje, Refeições e Treino do dia recalculam totais, contagens e volume no cliente com a fila aplicada (`applyChecks`, `applyPlanChecks`, `applyAdds`); a série ainda não enviada aparece com borda tracejada e sem edição. A série é validada no cliente antes de entrar na fila. A fila é enviada em segundo plano, em ordem, para `?/<ação>`: na hora, quando a rede volta e, se o envio falhar com o aparelho "online", de novo a cada 15 s (o layout avisa "Conexão instável"). Cada item sai da fila assim que o servidor responde. Cada série leva um `client_id` (UUID gerado no aparelho, índice único parcial em `workout_sets`, migração 016), então um reenvio depois de uma resposta perdida não cria a série duas vezes; resposta inesperada (sessão expirada) para o envio e mantém o resto.
+- O histórico e os recordes mostram o último dado sincronizado até a fila ser enviada. O resto (adicionar alimento, editar porção, editar ou remover série, mudar a rotina, peso, coach) continua exigindo internet. O layout mostra "Sem internet…" (`online` de `svelte/reactivity/window`).
 - Instalação: o layout raiz guarda o evento `beforeinstallprompt` (`state/install.svelte.ts`) e o Perfil mostra "Instalar app" sempre que o app não está aberto como instalado: com o evento, abre o aviso do navegador; sem ele (iPhone, http, Firefox), mostra o caminho certo para aquele aparelho.
 
 ---

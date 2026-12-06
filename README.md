@@ -138,7 +138,7 @@ pergunta ──► 1ª chamada (pode pesquisar na web)
 
 ### Offline e instalação
 
-Um service worker nativo guarda o que já foi visto. Sem internet, o app mostra os dados salvos e avisa que não dá para registrar. O Perfil tem o botão "Instalar app", com o caminho certo para cada aparelho.
+Um service worker nativo guarda o app, e o app pré-carrega Hoje, as refeições e o treino do dia, a dieta e a rotina da semana, o histórico de treinos e o Progresso. Sem internet, você vê tudo isso, marca "Comi" e "Fiz" e registra séries no treino do dia: tudo fica no aparelho, os totais, as metas e o volume são recalculados na hora, e o envio acontece em segundo plano assim que a conexão permite, mesmo com sinal fraco. Histórico e recordes se atualizam depois do envio. Adicionar alimentos, editar porções e séries, mudar a rotina, registrar peso e o coach precisam de internet. O Perfil tem o botão "Instalar app", com o caminho certo para cada aparelho.
 
 ### Segurança
 
