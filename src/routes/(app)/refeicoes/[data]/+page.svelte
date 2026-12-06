@@ -5,10 +5,16 @@
 	import SectionTabs from '#lib/components/ui/SectionTabs.svelte';
 	import { fmtPortion } from '#lib/portion.ts';
 	import { fmtDec, fmtInt } from '#lib/utils/format.ts';
+	import { page } from '$app/state';
+	import { applyChecks, dayChecklist, sumItems } from '#lib/services/nutrition.ts';
+	import { checksFor } from '#lib/state/offline.svelte.ts';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
 	const t = $derived(data.metrics.targets);
+	const items = $derived(applyChecks(data.plan, data.items, checksFor(page.url.pathname, 'diet')));
+	const dayMeals = $derived(dayChecklist(data.plan, items));
+	const totals = $derived(sumItems(items));
 
 	const long = (d: string) =>
 		new Intl.DateTimeFormat('pt-BR', {
@@ -21,7 +27,7 @@
 	const addHref = (type: string) =>
 		`${resolve('/(app)/alimentos')}?refeicao=${type}&data=${data.date}`;
 	const dietHref = $derived(`${resolve('/(app)/dieta')}?dia=${data.weekday}`);
-	const planned = $derived(data.meals.flatMap((m) => m.planned));
+	const planned = $derived(dayMeals.flatMap((m) => m.planned));
 	const done = $derived(planned.filter((p) => p.eaten).length);
 	const planPortion = (p: {
 		food_code: string;
@@ -32,11 +38,11 @@
 		const u = data.units[p.food_code]?.find((x) => x.unit === p.unit);
 		return (u && p.qty ? `${fmtPortion(p.qty, u)} · ` : '') + `${fmtDec(p.grams)} g`;
 	};
-	const pct = $derived(Math.min(100, (data.totals.kcal / t.kcal) * 100));
+	const pct = $derived(Math.min(100, (totals.kcal / t.kcal) * 100));
 	const macros = $derived([
-		['Proteína', data.totals.protein_g, t.proteinG],
-		['Carboidrato', data.totals.carbs_g, t.carbsG],
-		['Gordura', data.totals.fat_g, t.fatG]
+		['Proteína', totals.protein_g, t.proteinG],
+		['Carboidrato', totals.carbs_g, t.carbsG],
+		['Gordura', totals.fat_g, t.fatG]
 	] as const);
 </script>
 
@@ -80,7 +86,7 @@
 
 			<section class="summary" aria-label="Total do dia">
 				<p class="total">
-					<span class="num big">{fmtInt(data.totals.kcal)}</span>
+					<span class="num big">{fmtInt(totals.kcal)}</span>
 					<span class="label">de {fmtInt(t.kcal)} kcal</span>
 				</p>
 				<div class="track" aria-hidden="true"><span style:width="{pct}%"></span></div>
@@ -108,7 +114,7 @@
 		</div>
 
 		<div class="split-cards">
-			{#each data.meals as meal (meal.type)}
+			{#each dayMeals as meal (meal.type)}
 				{@const any = meal.planned.length + meal.extras.length > 0}
 				<section class="meal" aria-labelledby="m-{meal.type}">
 					<header>
@@ -124,7 +130,7 @@
 					{#if any}
 						<ul>
 							{#each meal.planned as { plan, eaten } (plan.id)}
-								{#if eaten}
+								{#if eaten && eaten.id > 0}
 									<MealItemRow item={eaten} units={data.units[eaten.food_code] ?? []}>
 										{#snippet lead()}<CheckToggle
 												field="diet"
@@ -135,7 +141,12 @@
 									</MealItemRow>
 								{:else}
 									<li class="planned">
-										<CheckToggle field="diet" id={plan.id} done={false} label="Comi: {plan.name}" />
+										<CheckToggle
+											field="diet"
+											id={plan.id}
+											done={!!eaten}
+											label="Comi: {plan.name}"
+										/>
 										<div class="row">
 											<span class="name">{plan.name}</span>
 											<span class="kcal num">{plan.kcal == null ? '—' : fmtInt(plan.kcal)}</span>

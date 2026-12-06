@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+	applyAdds,
+	applyPlanChecks,
 	dayTraining,
 	planVolume,
 	readPlanSets,
@@ -99,4 +101,77 @@ it('setsText: iguais resumidas, diferentes por extenso', () => {
 			{ reps: 8, load_kg: 62.5 }
 		])
 	).toBe('12 × 40 · 8 × 62,5');
+});
+
+describe('applyPlanChecks', () => {
+	const plan = [
+		{
+			id: 1,
+			exercise_id: 7,
+			name: 'Supino',
+			sets: [
+				{ reps: 10, load_kg: 40 },
+				{ reps: 8, load_kg: 50 }
+			]
+		},
+		{ id: 2, exercise_id: 8, name: 'Remada', sets: [{ reps: 12, load_kg: 30 }] }
+	];
+	const sets = [
+		{ id: 5, exercise_id: 8, name: 'Remada', set_number: 1, reps: 12, load_kg: 30, plan_item_id: 2 }
+	];
+	it('cria as séries do plano marcado e tira as do desmarcado', () => {
+		const out = applyPlanChecks(
+			plan,
+			sets,
+			new Map([
+				[1, true],
+				[2, false]
+			])
+		);
+		expect(out.map((s) => [s.plan_item_id, s.reps, s.load_kg])).toEqual([
+			[1, 10, 40],
+			[1, 8, 50]
+		]);
+		expect(dayTraining(plan, out).volume).toBe(800);
+	});
+	it('não duplica o que já foi feito', () => {
+		expect(applyPlanChecks(plan, sets, new Map([[2, true]]))).toEqual(sets);
+	});
+});
+
+describe('applyAdds', () => {
+	const exercises = [{ id: 7, name: 'Supino' }];
+	const base = [
+		{
+			id: 5,
+			exercise_id: 7,
+			name: 'Supino',
+			set_number: 1,
+			reps: 10,
+			load_kg: 40,
+			plan_item_id: null
+		}
+	];
+	it('mostra as séries criadas offline, com exercício conhecido ou novo', () => {
+		const out = applyAdds(
+			base,
+			[
+				{ exercise: '7', reps: '8', load_kg: '42,5' },
+				{ exercise: 'new', exercise_name: ' Remada  curvada', reps: '12', load_kg: '30' },
+				{ exercise: 'new', exercise_name: 'remada curvada', reps: '10', load_kg: '32' },
+				{ exercise: 'new', exercise_name: 'supino', reps: '6', load_kg: '50' },
+				{ exercise: '7', reps: '0', load_kg: '40' }
+			],
+			exercises
+		);
+		expect(
+			out.slice(1).map((s) => [s.exercise_id, s.name, s.set_number, s.reps, s.load_kg])
+		).toEqual([
+			[7, 'Supino', 2, 8, 42.5],
+			[-1, 'Remada curvada', 1, 12, 30],
+			[-1, 'Remada curvada', 2, 10, 32],
+			[7, 'Supino', 3, 6, 50]
+		]);
+		expect(dayTraining([], out).volume).toBe(400 + 340 + 360 + 320 + 300);
+	});
 });

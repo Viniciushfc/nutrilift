@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dayChecklist, groupByMeal, periodSummary, sumItems } from './nutrition.ts';
+import { applyChecks, dayChecklist, groupByMeal, periodSummary, sumItems } from './nutrition.ts';
 
 const item = (type: 'lunch' | 'dinner', kcal: number | null) => ({
 	type,
@@ -59,5 +59,29 @@ describe('dayChecklist', () => {
 		expect(cafe.kcal).toBe(450);
 		expect(cafe.plannedKcal).toBe(400);
 		expect(almoco).toMatchObject({ type: 'lunch', planned: [], extras: [], kcal: 0 });
+	});
+	it('aplica marcações offline: marca o planejado e desmarca o comido', () => {
+		const plan = [
+			{ ...item('lunch', 300), id: 1 },
+			{ ...item('dinner', 500), id: 2 }
+		];
+		const eaten = [
+			{ ...item('dinner', 450), id: 10, diet_item_id: 2 },
+			{ ...item('snack' as 'lunch', 80), id: 11, diet_item_id: null }
+		];
+		const out = applyChecks(
+			plan,
+			eaten,
+			new Map([
+				[1, true],
+				[2, false]
+			])
+		);
+		expect(out.map((e) => [e.id, e.diet_item_id, e.kcal])).toEqual([
+			[11, null, 80],
+			[-1, 1, 300]
+		]);
+		expect(sumItems(out).kcal).toBe(380);
+		expect(applyChecks(plan, eaten, new Map([[2, true]]))).toEqual(eaten);
 	});
 });

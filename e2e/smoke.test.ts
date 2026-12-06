@@ -14,6 +14,7 @@ async function axe(page: Page) {
 test('cadastro → onboarding → refeição → Hoje → Progresso, com a11y em cada tela', async ({
 	page
 }) => {
+	test.setTimeout(60_000);
 	const email = `e2e${Date.now()}@exemplo.com`;
 
 	await page.goto('/cadastro');
@@ -166,6 +167,41 @@ test('cadastro → onboarding → refeição → Hoje → Progresso, com a11y em
 	await page.getByRole('button', { name: /^Comi: Ovo/ }).click();
 	await expect(page.locator('.total')).toContainText('520');
 
+	await page.evaluate(() => navigator.serviceWorker.ready);
+	await page.reload();
+	await page.waitForLoadState('networkidle');
+	await page.context().setOffline(true);
+	await page.getByRole('button', { name: /^Comi: Ovo/ }).click();
+	await expect(page.locator('.total')).toContainText('649');
+	await expect(page.getByRole('status')).toContainText('Sem internet');
+	await page.locator('.sidebar').getByRole('link', { name: 'Hoje' }).click();
+	await expect(page.locator('.display').first()).toHaveText('649');
+	await page.reload();
+	await expect(page.locator('.display').first()).toHaveText('649');
+	await page.locator('.sidebar').getByRole('link', { name: 'Refeições' }).click();
+	await page.getByRole('link', { name: 'Minha dieta' }).click();
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dieta');
+	await expect(page.getByText(/2 unidades · 90 g/)).toBeVisible();
+	await page.context().setOffline(false);
+	await expect.poll(() => page.evaluate(() => localStorage.getItem('nutrilift:queue'))).toBe('[]');
+	await page.goto('/refeicoes');
+	await expect(page.locator('.total')).toContainText('649');
+	await page.getByRole('button', { name: /^Comi: Ovo/ }).click();
+	await expect(page.locator('.total')).toContainText('520');
+
+	await page.route('**/*?/check', (r) => r.abort());
+	await page.getByRole('button', { name: /^Comi: Ovo/ }).click();
+	await expect(page.locator('.total')).toContainText('649');
+	await expect(page.getByRole('status')).toContainText('Conexão instável');
+	await page.unroute('**/*?/check');
+	await page.context().setOffline(true);
+	await page.context().setOffline(false);
+	await expect(page.getByRole('status')).toBeHidden();
+	await page.reload();
+	await expect(page.locator('.total')).toContainText('649');
+	await page.getByRole('button', { name: /^Comi: Ovo/ }).click();
+	await expect(page.locator('.total')).toContainText('520');
+
 	await page.getByRole('link', { name: 'Minha dieta' }).click();
 	await expect(page.getByRole('link', { name: 'Minha dieta' })).toHaveAttribute(
 		'aria-current',
@@ -228,6 +264,31 @@ test('cadastro → onboarding → refeição → Hoje → Progresso, com a11y em
 	await expect(page).toHaveURL(/\/treinos\/historico$/);
 	await expect(page.getByText('2.320 kg').first()).toBeVisible();
 	await axe(page);
+	await page.goto('/treinos');
+	await page.waitForLoadState('networkidle');
+	await page.context().setOffline(true);
+	await page.locator('#extra').getByLabel('Repetições').fill('8');
+	await page.locator('#extra').getByLabel('Carga (kg)').fill('20');
+	await page.locator('#extra').getByRole('button', { name: 'Adicionar série' }).click();
+	await expect(page.locator('.status')).toContainText('2.480 kg');
+	await expect(page.locator('.chip.pending')).toHaveText('8 × 20');
+	const extra = page.locator('#extra');
+	await extra
+		.getByRole('combobox', { name: 'Exercício' })
+		.selectOption({ label: 'Outro (digitar o nome)' });
+	await extra.getByLabel('Nome do exercício').fill('Puxada neutra');
+	await extra.getByLabel('Grupo muscular').selectOption({ label: 'Costas' });
+	await extra.getByLabel('Repetições').fill('10');
+	await extra.getByLabel('Carga (kg)').fill('30');
+	await extra.getByRole('button', { name: 'Adicionar série' }).click();
+	await expect(page.locator('.status')).toContainText('2.780 kg');
+	await expect(extra.getByRole('combobox', { name: 'Exercício' })).toHaveValue('new');
+	await expect(extra.getByLabel('Nome do exercício')).toHaveValue('Puxada neutra');
+	await page.getByRole('link', { name: 'Histórico e recordes' }).click();
+	await expect(page.getByText('2.320 kg').first()).toBeVisible();
+	await page.context().setOffline(false);
+	await expect.poll(() => page.evaluate(() => localStorage.getItem('nutrilift:queue'))).toBe('[]');
+	await expect(page.getByText('2.780 kg').first()).toBeVisible();
 	await page.setViewportSize({ width: 320, height: 720 });
 	for (const path of [
 		'/',

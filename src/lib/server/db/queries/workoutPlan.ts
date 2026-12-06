@@ -113,24 +113,27 @@ const insertSet = (
 	exerciseId: number,
 	reps: number,
 	load: number,
-	planId: number | null
+	planId: number | null,
+	clientId: string | null = null
 ) =>
 	db
 		.prepare(
-			`INSERT INTO workout_sets (workout_id, exercise_id, set_number, reps, load_kg, plan_item_id)
+			`INSERT INTO workout_sets (workout_id, exercise_id, set_number, reps, load_kg, plan_item_id, client_id)
 			 VALUES (?, ?, COALESCE((SELECT MAX(set_number) FROM workout_sets
-			                        WHERE workout_id = ? AND exercise_id = ?), 0) + 1, ?, ?, ?)`
+			                        WHERE workout_id = ? AND exercise_id = ?), 0) + 1, ?, ?, ?, ?)
+			 ON CONFLICT DO NOTHING`
 		)
-		.run(workoutId, exerciseId, workoutId, exerciseId, reps, load, planId);
+		.run(workoutId, exerciseId, workoutId, exerciseId, reps, load, planId, clientId);
 
 export function addDaySet(
 	userId: number,
 	date: string,
 	exerciseId: number,
 	reps: number,
-	load: number
+	load: number,
+	clientId: string | null = null
 ) {
-	tx(() => insertSet(dayWorkout(userId, date), exerciseId, reps, load, null));
+	tx(() => insertSet(dayWorkout(userId, date), exerciseId, reps, load, null, clientId));
 }
 
 export function checkPlanItem(userId: number, date: string, weekday: number, id: number) {

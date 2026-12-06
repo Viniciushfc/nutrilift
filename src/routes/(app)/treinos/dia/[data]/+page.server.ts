@@ -10,7 +10,7 @@ import {
 	updateDaySet
 } from '#lib/server/db/queries/workoutPlan.ts';
 import { userToday } from '#lib/server/db/queries/profiles.ts';
-import { dayTraining, readSet } from '#lib/services/training.ts';
+import { readSet } from '#lib/services/training.ts';
 import { addDays, isIsoDate, isoWeekday, WEEKDAYS } from '#lib/utils/dates.ts';
 import { field } from '#lib/utils/form.ts';
 
@@ -25,7 +25,8 @@ export const load: PageServerLoad = async ({ params, locals, parent }) => {
 		next: params.data < today ? addDays(params.data, 1) : null,
 		weekday,
 		weekdayLabel: WEEKDAYS[weekday - 1],
-		training: dayTraining(planFor(userId, weekday), daySets(userId, params.data)),
+		plan: planFor(userId, weekday),
+		sets: daySets(userId, params.data),
 		exercises: listExercises(userId)
 	};
 };
@@ -52,7 +53,14 @@ export const actions: Actions = {
 			return fail(400, { error: 'Só dá para registrar até hoje.', where: 'add' });
 		const ex = pickExercise(userId, form);
 		if ('error' in ex) return fail(400, { error: ex.error, where: 'add' });
-		addDaySet(userId, params.data, ex.id, t.reps, t.load_kg);
+		addDaySet(
+			userId,
+			params.data,
+			ex.id,
+			t.reps,
+			t.load_kg,
+			field(form, 'client_id').slice(0, 64) || null
+		);
 	},
 	editSet: async ({ request, locals }) => {
 		const form = await request.formData();

@@ -60,3 +60,17 @@ export function periodSummary<T extends Record<string, number | string>>(
 	) as Record<keyof T, number>;
 	return { daysLogged: days.length, total, avg };
 }
+
+export function applyChecks<E extends Item & { id: number; diet_item_id: number | null }>(
+	plan: (Omit<E, 'id' | 'diet_item_id'> & { id: number })[],
+	eaten: E[],
+	checks: Map<number, boolean>
+): E[] {
+	const has = new Set(eaten.map((e) => e.diet_item_id));
+	return [
+		...eaten.filter((e) => e.diet_item_id == null || checks.get(e.diet_item_id) !== false),
+		...plan
+			.filter((p) => checks.get(p.id) && !has.has(p.id))
+			.map((p) => ({ ...p, id: -p.id, diet_item_id: p.id }) as unknown as E)
+	];
+}

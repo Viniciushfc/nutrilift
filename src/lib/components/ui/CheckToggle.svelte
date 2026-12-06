@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { page } from '$app/state';
+	import { queueAction } from '#lib/state/offline.svelte.ts';
 
 	let {
 		field,
@@ -12,23 +14,25 @@
 		done: boolean;
 		label: string;
 	} = $props();
-	let shown = $derived(done);
 </script>
 
 <form
 	method="POST"
 	action="?/check"
-	use:enhance={() => {
-		shown = !done;
-		return async ({ update }) => {
-			await update();
-			shown = done;
-		};
+	use:enhance={({ cancel }) => {
+		cancel();
+		const path = page.url.pathname;
+		queueAction({
+			path,
+			action: 'check',
+			fields: { [field]: String(id), done: done ? '0' : '1' },
+			key: `${path} ${field} ${id}`
+		});
 	}}
 >
 	<input type="hidden" name={field} value={id} />
 	<input type="hidden" name="done" value={done ? '0' : '1'} />
-	<button class="check" aria-pressed={shown} aria-label={label}>
+	<button class="check" aria-pressed={done} aria-label={label}>
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 	</button>
 </form>

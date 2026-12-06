@@ -3,7 +3,6 @@ import type { Actions, PageServerLoad } from './$types';
 import { foodUnits } from '#lib/server/db/queries/foods.ts';
 import { dayItems, deleteItem, itemFood, updateItemPortion } from '#lib/server/db/queries/meals.ts';
 import { MAX_GRAMS, toGrams } from '#lib/portion.ts';
-import { dayChecklist, sumItems } from '#lib/services/nutrition.ts';
 import { checkDietItem, dietFor, uncheckDietItem } from '#lib/server/db/queries/diet.ts';
 import { addDays, isIsoDate, isoWeekday, WEEKDAYS } from '#lib/utils/dates.ts';
 import { userToday } from '#lib/server/db/queries/profiles.ts';
@@ -21,9 +20,9 @@ export const load: PageServerLoad = async ({ params, locals, parent }) => {
 		next: params.data < today ? addDays(params.data, 1) : null,
 		weekday,
 		weekdayLabel: WEEKDAYS[weekday - 1],
-		meals: dayChecklist(plan, items),
-		units: foodUnits([...new Set([...items, ...plan].map((i) => i.food_code))]),
-		totals: sumItems(items)
+		plan,
+		items,
+		units: foodUnits([...new Set([...items, ...plan].map((i) => i.food_code))])
 	};
 };
 

@@ -35,16 +35,18 @@ self.addEventListener('fetch', (event) => {
 		event.respondWith(caches.match(url.pathname).then((r) => r ?? fetch(request)));
 		return;
 	}
+	url.searchParams.delete('x-sveltekit-invalidated');
+	const key = url.href;
 	event.respondWith(
 		fetch(request)
 			.then((response) => {
 				if (response.ok) {
 					const copy = response.clone();
-					void caches.open(CACHE).then((cache) => cache.put(request, copy));
+					void caches.open(CACHE).then((cache) => cache.put(key, copy));
 				}
 				return response;
 			})
-			.catch(async () => (await caches.match(request)) ?? offlineFallback(request))
+			.catch(async () => (await caches.match(key)) ?? offlineFallback(request))
 	);
 });
 

@@ -28,6 +28,16 @@ import {
 describe('treinos (banco em memória)', () => {
 	const ex = (name: string) => listExercises(0).find((e) => e.name === name)!.id;
 
+	it('série reenviada com o mesmo client_id não duplica', () => {
+		const a = createUser('reenvio@teste.com', 'x')!;
+		const supino = ex('Supino reto com barra');
+		addDaySet(a, '2026-12-05', supino, 10, 60, 'abc');
+		addDaySet(a, '2026-12-05', supino, 10, 60, 'abc');
+		addDaySet(a, '2026-12-05', supino, 10, 60);
+		expect(daySets(a, '2026-12-05').map((s) => s.set_number)).toEqual([1, 2]);
+		deleteUser(a);
+	});
+
 	it('registra séries, soma volume por grupo e acha o PR', () => {
 		expect(listExercises(0).length).toBeGreaterThanOrEqual(40);
 		const a = createUser('treino@teste.com', 'x')!;

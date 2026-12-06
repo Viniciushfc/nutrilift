@@ -1,4 +1,5 @@
 import { field } from '#lib/utils/form.ts';
+import type { DaySet } from '#lib/workouts.ts';
 
 type Set = { exercise_id: number; reps: number; load_kg: number; plan_item_id: number | null };
 
@@ -66,4 +67,60 @@ export function readPlanSets(form: FormData): PlanSet[] | { error: string } {
 		sets.push(set);
 	}
 	return sets;
+}
+
+export function applyPlanChecks(
+	plan: { id: number; exercise_id: number; name: string; sets: PlanSet[] }[],
+	sets: DaySet[],
+	checks: Map<number, boolean>
+): DaySet[] {
+	const has = new Set(sets.map((s) => s.plan_item_id));
+	return [
+		...sets.filter((s) => s.plan_item_id == null || checks.get(s.plan_item_id) !== false),
+		...plan
+			.filter((p) => checks.get(p.id) && !has.has(p.id))
+			.flatMap((p) =>
+				p.sets.map((s, i) => ({
+					id: -(p.id * 100 + i),
+					exercise_id: p.exercise_id,
+					name: p.name,
+					set_number: i + 1,
+					reps: s.reps,
+					load_kg: s.load_kg,
+					plan_item_id: p.id
+				}))
+			)
+	];
+}
+
+export function applyAdds(
+	sets: DaySet[],
+	adds: Record<string, string>[],
+	exercises: { id: number; name: string }[]
+): DaySet[] {
+	const out = [...sets];
+	const newNames: string[] = [];
+	const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+	adds.forEach((f, i) => {
+		const t = readSet(f.reps ?? '', f.load_kg ?? '');
+		const typed = (f.exercise_name ?? '').trim().replace(/\s+/g, ' ');
+		const known =
+			f.exercise === 'new'
+				? exercises.find((e) => same(e.name, typed))
+				: exercises.find((e) => String(e.id) === f.exercise);
+		if ('error' in t || (!known && (f.exercise !== 'new' || !typed))) return;
+		let n = newNames.findIndex((x) => same(x, typed));
+		if (!known && n < 0) n = newNames.push(typed) - 1;
+		const exercise_id = known?.id ?? -1 - n;
+		out.push({
+			id: -1e9 - i,
+			exercise_id,
+			name: known?.name ?? newNames[n],
+			set_number: out.filter((s) => s.exercise_id === exercise_id).length + 1,
+			reps: t.reps,
+			load_kg: t.load_kg,
+			plan_item_id: null
+		});
+	});
+	return out;
 }

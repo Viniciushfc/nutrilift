@@ -12,12 +12,42 @@
 	import { fmtDec } from '#lib/utils/format.ts';
 	import { signedKg, weightStatus } from '#lib/utils/weight.ts';
 	import { online } from 'svelte/reactivity/window';
+	import { invalidateAll, preloadData } from '$app/navigation';
+	import { onMount, untrack } from 'svelte';
+	import { loadQueue, offline, sendQueue } from '#lib/state/offline.svelte.ts';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
 	const w = $derived(weightStatus(data.weights, data.today));
 	const screen = $derived(screenOf(page.route.id));
 	const onCoachPage = $derived(screen === 'coach');
+
+	const today = $derived(data.today);
+	onMount(() => {
+		loadQueue();
+		if (!navigator.onLine) void invalidateAll();
+	});
+	$effect(() => {
+		if (!online.current) return;
+		const day = today;
+		untrack(() => {
+			void sendQueue();
+			for (const href of [
+				resolve('/(app)'),
+				resolve('/(app)/refeicoes'),
+				resolve('/(app)/refeicoes/[data]', { data: day }),
+				resolve('/(app)/treinos'),
+				resolve('/(app)/treinos/dia/[data]', { data: day }),
+				resolve('/(app)/dieta'),
+				...[1, 2, 3, 4, 5, 6, 7].map((d) => `${resolve('/(app)/dieta')}?dia=${d}`),
+				resolve('/(app)/treinos/rotina'),
+				...[1, 2, 3, 4, 5, 6, 7].map((d) => `${resolve('/(app)/treinos/rotina')}?dia=${d}`),
+				resolve('/(app)/treinos/historico'),
+				resolve('/(app)/progresso')
+			])
+				void preloadData(href).catch(() => {});
+		});
+	});
 </script>
 
 <div class="shell" class:fit={onCoachPage}>
@@ -63,7 +93,13 @@
 	<main>
 		{#if online.current === false}
 			<p class="offline" role="status">
-				Sem internet. Você está vendo dados salvos; para registrar algo, conecte-se de novo.
+				Sem internet. Você está vendo dados salvos. Marcações e séries novas ficam neste aparelho e
+				são enviadas quando a conexão voltar.
+			</p>
+		{:else if offline.stuck && offline.queue.length}
+			<p class="offline" role="status">
+				Conexão instável. O que você registrou está salvo neste aparelho e serão enviadas assim que
+				der.
 			</p>
 		{/if}
 		{@render children()}

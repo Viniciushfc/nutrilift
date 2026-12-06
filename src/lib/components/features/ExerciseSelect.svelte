@@ -3,9 +3,13 @@
 
 	let {
 		exercises,
-		value = ''
-	}: { exercises: { id: number; name: string; muscle_group: string }[]; value?: number | '' } =
-		$props();
+		value = '',
+		name = ''
+	}: {
+		exercises: { id: number; name: string; muscle_group: string }[];
+		value?: number | '' | 'new';
+		name?: string;
+	} = $props();
 	const groups = Object.entries(MUSCLE_GROUPS_LABELS);
 	const byGroup = $derived(
 		groups.map(([g, label]) => ({ label, list: exercises.filter((e) => e.muscle_group === g) }))
@@ -28,7 +32,7 @@
 	<div class="custom">
 		<label>
 			Nome do exercício
-			<input name="exercise_name" maxlength="60" autocomplete="off" />
+			<input name="exercise_name" maxlength="60" autocomplete="off" value={name} />
 		</label>
 		<label>
 			Grupo muscular

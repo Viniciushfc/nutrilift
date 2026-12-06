@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
+	import { enhance, type SubmitFunction } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import CheckToggle from '#lib/components/ui/CheckToggle.svelte';
 	import Sheet from '#lib/components/ui/Sheet.svelte';
@@ -8,11 +8,52 @@
 	import TrainingTabs from '#lib/components/features/TrainingTabs.svelte';
 	import { fmtDec, fmtInt } from '#lib/utils/format.ts';
 	import { groupsTitle, type DaySet } from '#lib/workouts.ts';
-	import { setsText } from '#lib/services/training.ts';
+	import {
+		applyAdds,
+		applyPlanChecks,
+		dayTraining,
+		readSet,
+		setsText
+	} from '#lib/services/training.ts';
+	import { page } from '$app/state';
+	import { checksFor, pendingFor, queueAction } from '#lib/state/offline.svelte.ts';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
-	const tr = $derived(data.training);
+	const adds = $derived(pendingFor(page.url.pathname, 'add'));
+	const sets = $derived(
+		applyAdds(
+			applyPlanChecks(data.plan, data.sets, checksFor(page.url.pathname, 'plan')),
+			adds,
+			data.exercises
+		)
+	);
+	const tr = $derived(dayTraining(data.plan, sets));
+	let addError = $state('');
+
+	const addSet: SubmitFunction = ({ formData, formElement, cancel }) => {
+		cancel();
+		const f = Object.fromEntries(
+			[...formData].map(([k, v]) => [k, typeof v === 'string' ? v : ''])
+		);
+		const t = readSet(f.reps ?? '', f.load_kg ?? '');
+		const name = (f.exercise_name ?? '').trim();
+		addError =
+			'error' in t
+				? t.error
+				: !f.exercise
+					? 'Escolha o exercício.'
+					: f.exercise === 'new' && (!name || name.length > 60)
+						? 'Digite o nome do exercício (até 60 letras).'
+						: '';
+		if (addError) return;
+		queueAction({
+			path: page.url.pathname,
+			action: 'add',
+			fields: { ...f, client_id: crypto.randomUUID() }
+		});
+		formElement.closest<HTMLElement>('[popover]')?.hidePopover();
+	};
 	const day = $derived(data.weekdayLabel.toLowerCase());
 	const rotinaHref = $derived(`${resolve('/(app)/treinos/rotina')}?dia=${data.weekday}`);
 	const setCount = $derived(
@@ -36,9 +77,11 @@
 	);
 	const where = $derived(form && 'where' in form ? form.where : null);
 	const last = $derived(
-		[...tr.extras.flatMap((e) => e.sets), ...tr.planned.flatMap((p) => p.sets)].sort(
-			(a, b) => b.id - a.id
-		)[0]
+		adds.length
+			? sets.at(-1)
+			: [...tr.extras.flatMap((e) => e.sets), ...tr.planned.flatMap((p) => p.sets)].sort(
+					(a, b) => b.id - a.id
+				)[0]
 	);
 </script>
 
@@ -46,39 +89,45 @@
 	<ul class="chips" aria-label="Séries de {exercise}">
 		{#each sets as s (s.id)}
 			<li>
-				<button
-					class="chip num"
-					popovertarget="set-{s.id}"
-					aria-label="{s.reps} × {fmtDec(
-						s.load_kg
-					)} kg, série {s.set_number} de {exercise}: ajustar"
-				>
-					{s.reps} × {fmtDec(s.load_kg)}
-				</button>
-				<Sheet id="set-{s.id}" title="{exercise} · série {s.set_number}">
-					<form method="POST" action="?/editSet" use:enhance={closeOnSuccess} class="grid2">
-						<input type="hidden" name="set" value={s.id} />
-						<label>
-							Repetições
-							<input name="reps" inputmode="numeric" required value={s.reps} />
-						</label>
-						<label>
-							Carga (kg)
-							<input
-								name="load_kg"
-								inputmode="decimal"
-								value={String(s.load_kg).replace('.', ',')}
-							/>
-						</label>
-						{#if where === 'set' && form?.error}<p class="error span" role="alert">
-								{form.error}
-							</p>{/if}
-						<button class="btn btn-primary span">Salvar série</button>
-						<button class="btn btn-danger span" formaction="?/removeSet" formnovalidate>
-							Remover série
-						</button>
-					</form>
-				</Sheet>
+				{#if s.id < 0}
+					<span class="chip num pending" title="Ainda não enviada">
+						{s.reps} × {fmtDec(s.load_kg)}
+					</span>
+				{:else}
+					<button
+						class="chip num"
+						popovertarget="set-{s.id}"
+						aria-label="{s.reps} × {fmtDec(
+							s.load_kg
+						)} kg, série {s.set_number} de {exercise}: ajustar"
+					>
+						{s.reps} × {fmtDec(s.load_kg)}
+					</button>
+					<Sheet id="set-{s.id}" title="{exercise} · série {s.set_number}">
+						<form method="POST" action="?/editSet" use:enhance={closeOnSuccess} class="grid2">
+							<input type="hidden" name="set" value={s.id} />
+							<label>
+								Repetições
+								<input name="reps" inputmode="numeric" required value={s.reps} />
+							</label>
+							<label>
+								Carga (kg)
+								<input
+									name="load_kg"
+									inputmode="decimal"
+									value={String(s.load_kg).replace('.', ',')}
+								/>
+							</label>
+							{#if where === 'set' && form?.error}<p class="error span" role="alert">
+									{form.error}
+								</p>{/if}
+							<button class="btn btn-primary span">Salvar série</button>
+							<button class="btn btn-danger span" formaction="?/removeSet" formnovalidate>
+								Remover série
+							</button>
+						</form>
+					</Sheet>
+				{/if}
 			</li>
 		{/each}
 	</ul>
@@ -188,8 +237,12 @@
 				inline
 			>
 				<p class="label hint">Entra só neste dia; a rotina não muda.</p>
-				<form method="POST" action="?/add" use:enhance={closeOnSuccess} class="grid2">
-					<ExerciseSelect exercises={data.exercises} value={last?.exercise_id ?? ''} />
+				<form method="POST" action="?/add" use:enhance={addSet} class="grid2">
+					<ExerciseSelect
+						exercises={data.exercises}
+						value={last ? (last.exercise_id < 0 ? 'new' : last.exercise_id) : ''}
+						name={last && last.exercise_id < 0 ? last.name : ''}
+					/>
 					<label>
 						Repetições
 						<input name="reps" inputmode="numeric" required value={last?.reps ?? 10} />
@@ -202,8 +255,8 @@
 							value={last ? String(last.load_kg).replace('.', ',') : ''}
 						/>
 					</label>
-					{#if where === 'add' && form?.error}<p class="error span" role="alert">
-							{form.error}
+					{#if addError || (where === 'add' && form?.error)}<p class="error span" role="alert">
+							{addError || form?.error}
 						</p>{/if}
 					<button class="btn btn-primary span">Adicionar série</button>
 				</form>
@@ -343,8 +396,15 @@
 		cursor: pointer;
 		touch-action: manipulation;
 	}
+	.pending {
+		display: inline-flex;
+		align-items: center;
+		cursor: default;
+		outline: 1px dashed var(--text-muted);
+		outline-offset: -1px;
+	}
 	@media (hover: hover) {
-		.chip:hover {
+		.chip:not(.pending):hover {
 			outline: 1px solid var(--primary);
 		}
 	}
