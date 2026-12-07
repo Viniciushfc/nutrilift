@@ -21,7 +21,9 @@ export default defineConfig({
 			PORT: String(PORT),
 			ORIGIN: `http://localhost:${PORT}`,
 			DATABASE_PATH: 'data/e2e.db',
-			AI_PROVIDER: 'none'
+			GEMINI_API_KEY: '',
+			GROQ_API_KEY: '',
+			ANTHROPIC_API_KEY: ''
 		}
 	}
 });

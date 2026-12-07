@@ -5,17 +5,16 @@ export const variables = defineEnvVars({
 		description: 'Caminho do arquivo SQLite',
 		schema: (value) => value || 'data/nutrilift.db'
 	},
-	AI_PROVIDER: {
-		description: 'Provedor do coach IA: none (padrão, coach desligado), anthropic, gemini ou groq',
-		schema: (value) => value || 'none'
-	},
-	AI_API_KEY: {
-		description:
-			'Chave do provedor de IA (obrigatória para gemini e groq). Vazia com anthropic: o SDK usa ANTHROPIC_API_KEY ou o login do `ant auth login`',
+	GEMINI_API_KEY: {
+		description: 'Chave da API do Gemini (Google AI Studio). Vazia: modelos Gemini fora do chat',
 		schema: (value) => value ?? ''
 	},
-	AI_MODEL: {
-		description: 'Modelo do coach. Vazio: claude-opus-5-5, gemini-3.8-flash ou openai/gpt-oss-120b',
+	GROQ_API_KEY: {
+		description: 'Chave da API do Groq. Vazia: modelos do Groq fora do chat',
+		schema: (value) => value ?? ''
+	},
+	ANTHROPIC_API_KEY: {
+		description: 'Chave da API da Anthropic (Claude). Vazia: modelos Claude fora do chat',
 		schema: (value) => value ?? ''
 	}
 });

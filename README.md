@@ -179,7 +179,7 @@ Dependências de produção: só `axios` e `@anthropic-ai/sdk`.
 
 ### Coach IA (`src/lib/server/ai`, `coach.ts`, `coachTools.ts`)
 
-O coach segue o padrão de **portas e adaptadores**. A porta (`provider.ts`) define uma função só, `complete(prompt, mensagens)`. Cada provedor (Groq, Gemini, Claude) é um adaptador, escolhido pela variável `AI_PROVIDER`.
+O coach segue o padrão de **portas e adaptadores**. A porta (`provider.ts`) define uma função só, `complete(prompt, mensagens)`. Cada provedor (Gemini, Groq, Claude) é um adaptador. Cada chave preenchida no `.env` libera os modelos daquele provedor num seletor dentro do chat. Se o modelo escolhido falhar (limite de uso, fora do ar, chave inválida), o coach tenta o próximo provedor com chave, na ordem Gemini → Groq → Claude. Sem outro provedor, a mensagem diz que o coach não está disponível agora.
 
 Cada pergunta passa por até duas chamadas curtas, para caber na cota gratuita:
 
@@ -273,15 +273,15 @@ O banco (`data/nutrilift.db`) é criado na primeira execução. As migrações e
 
 ### Variáveis de ambiente
 
-| Variável        | Para quê                                                          |
-| --------------- | ----------------------------------------------------------------- |
-| `AI_PROVIDER`   | `none` (padrão, coach desligado), `groq`, `gemini` ou `anthropic` |
-| `AI_API_KEY`    | chave do provedor                                                 |
-| `AI_MODEL`      | modelo; vazio usa o padrão do provedor                            |
-| `FDC_API_KEY`   | chave do USDA, só para regenerar a base de alimentos              |
-| `DATABASE_PATH` | caminho do banco (padrão `data/nutrilift.db`)                     |
+| Variável            | Para quê                                             |
+| ------------------- | ---------------------------------------------------- |
+| `GEMINI_API_KEY`    | chave do Gemini; libera os modelos Gemini no chat    |
+| `GROQ_API_KEY`      | chave do Groq; libera os modelos do Groq no chat     |
+| `ANTHROPIC_API_KEY` | chave da Anthropic; libera os modelos Claude no chat |
+| `FDC_API_KEY`       | chave do USDA, só para regenerar a base de alimentos |
+| `DATABASE_PATH`     | caminho do banco (padrão `data/nutrilift.db`)        |
 
-Sem coach configurado, todo o resto do app funciona normalmente.
+Sem nenhuma chave de IA, o coach fica desligado e todo o resto do app funciona normalmente.
 
 ### Scripts
 

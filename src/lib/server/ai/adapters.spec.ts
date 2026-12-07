@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { anthropicProvider } from './anthropic.ts';
 import { geminiProvider } from './gemini.ts';
 import { groqProvider } from './groq.ts';
-import { CoachError, type AiProvider } from './provider.ts';
+import { CoachError, REFUSED, withFallback, type AiProvider } from './provider.ts';
 
 const prompt = { instructions: 'INSTRUÇÕES', data: 'DADOS' };
 const JSON_ANSWER = '{"reply":"Oi"}';
@@ -131,5 +131,38 @@ describe('adaptadores de IA (uma chamada por etapa)', () => {
 		await expect(ask(groqProvider('k', ''))).rejects.toThrow(/não respondeu a tempo/);
 		fakeApi(401);
 		await expect(ask(geminiProvider('k', ''))).rejects.toThrow(/mal configurado/);
+	});
+
+	it('fallback: provedor fora do ar passa para o próximo; recusa e erro final não', async () => {
+		const fails = vi.fn(() => Promise.reject(new CoachError('fora')));
+		const down: AiProvider = { complete: fails };
+		const ok: AiProvider = { complete: () => Promise.resolve(JSON_ANSWER) };
+		const refuses: AiProvider = { complete: () => Promise.reject(new CoachError(REFUSED)) };
+		const chain = withFallback([down, ok]);
+		expect(await ask(chain)).toBe(JSON_ANSWER);
+		expect(await ask(chain)).toBe(JSON_ANSWER);
+		expect(fails).toHaveBeenCalledTimes(1);
+		await expect(ask(withFallback([refuses, ok]))).rejects.toThrow(REFUSED);
+		await expect(ask(withFallback([down]))).rejects.toThrow('fora');
+	});
+
+	it('Gemini e Claude ligam a busca na web quando pedida', async () => {
+		const sent = fakeApi({ candidates: [{ content: { parts: [{ text: JSON_ANSWER }] } }] });
+		await ask(geminiProvider('k', ''), true);
+		expect(sent[0].body.tools).toEqual([{ google_search: {} }]);
+		expect(sent[0].body.generationConfig).toBeUndefined();
+		const claude = fakeApi({
+			id: 'm',
+			type: 'message',
+			role: 'assistant',
+			model: 'x',
+			content: [{ type: 'text', text: JSON_ANSWER }],
+			stop_reason: 'end_turn',
+			usage: { input_tokens: 1, output_tokens: 1 }
+		});
+		await ask(anthropicProvider('k', ''), true);
+		expect(claude[0].body.tools).toEqual([
+			{ type: 'web_search_20260318', name: 'web_search', max_uses: 3 }
+		]);
 	});
 });

@@ -122,6 +122,7 @@ export const plainText = (s: string) =>
 		.replace(/\*\*(.+?)\*\*/g, '$1')
 		.replace(/__(.+?)__/g, '$1')
 		.replace(/^#{1,6}\s+/gm, '')
+		.replace(/\s*【[^】]*】/g, '')
 		.trim();
 
 export async function askCoach(

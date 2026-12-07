@@ -7,11 +7,12 @@
 	import { COACH_SCREENS, type CoachScreen } from '#lib/coachScreens.ts';
 	import type { ChatMessage } from '#lib/server/ai/provider.ts';
 	import type { MealView, Proposal } from '#lib/server/coachTools.ts';
+	import type { AiModel } from '#lib/aiModels.ts';
 	import DietPlan from './DietPlan.svelte';
 
 	type Props = {
 		coach: {
-			enabled: boolean;
+			models: AiModel[];
 			messages: (ChatMessage & { id: number })[];
 			proposals: Proposal[];
 			remaining: number;
@@ -56,6 +57,13 @@
 		)
 	);
 	let input = $state<HTMLTextAreaElement>();
+	const MODEL_KEY = 'nutrilift:model';
+	let model = $state(untrack(() => coach.models[0]?.id ?? ''));
+	onMount(() => {
+		const saved = localStorage.getItem(MODEL_KEY);
+		if (coach.models.some((m) => m.id === saved)) model = saved!;
+	});
+	const pickModel = () => localStorage.setItem(MODEL_KEY, model);
 
 	let voice = $state({ dictate: false, speak: false });
 	let stopListening = $state<(() => void) | null>(null);
@@ -105,6 +113,7 @@
 	}
 
 	const ask: SubmitFunction = ({ formData }) => {
+		formData.set('model', model);
 		const voiced = byVoice;
 		byVoice = false;
 		pending = field(formData, 'question').trim();
@@ -134,7 +143,7 @@
 	};
 </script>
 
-{#if !coach.enabled}
+{#if !coach.models.length}
 	<p class="muted">
 		O coach IA não está configurado neste servidor. Todo o resto do app funciona normalmente.
 	</p>
@@ -269,6 +278,18 @@
 							perguntas restantes em 24 h
 						</span>
 						<div class="send">
+							<label class="sr-only" for="model-{compact ? 'panel' : 'page'}">Modelo de IA</label>
+							<select
+								id="model-{compact ? 'panel' : 'page'}"
+								class="model"
+								bind:value={model}
+								onchange={pickModel}
+								disabled={!!pending}
+							>
+								{#each coach.models as m (m.id)}
+									<option value={m.id}>{m.label}</option>
+								{/each}
+							</select>
 							{#if voice.dictate}
 								<button
 									type="button"
@@ -495,9 +516,17 @@
 		gap: var(--space);
 		margin-top: 8px;
 	}
+	.row {
+		flex-wrap: wrap;
+	}
 	.send {
 		display: flex;
 		gap: 8px;
+		margin-left: auto;
+	}
+	.model {
+		max-width: 11rem;
+		font-size: var(--fs-label);
 	}
 	.mic {
 		min-width: var(--touch);

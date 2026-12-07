@@ -1,36 +1,21 @@
-import { AI_API_KEY, AI_MODEL, AI_PROVIDER } from '$app/env/private';
-import type { AiProvider } from './provider.ts';
+import { ANTHROPIC_API_KEY, GEMINI_API_KEY, GROQ_API_KEY } from '$app/env/private';
+import { AI_MODELS, AI_PROVIDERS } from '#lib/aiModels.ts';
+import { withFallback, type AiProvider } from './provider.ts';
 import { anthropicProvider } from './anthropic.ts';
 import { geminiProvider } from './gemini.ts';
 import { groqProvider } from './groq.ts';
 
-export function getProvider(): AiProvider | null {
-	switch (AI_PROVIDER) {
-		case 'none':
-			return null;
-		case 'anthropic':
-			return anthropicProvider(AI_API_KEY, AI_MODEL);
-		case 'gemini':
-			return geminiProvider(needKey(), AI_MODEL);
-		case 'groq':
-			return groqProvider(needKey(), AI_MODEL);
-		default:
-			throw new Error(
-				`AI_PROVIDER desconhecido: ${AI_PROVIDER} (use none, anthropic, gemini ou groq)`
-			);
-	}
-}
+const KEYS = { gemini: GEMINI_API_KEY, groq: GROQ_API_KEY, anthropic: ANTHROPIC_API_KEY };
+const MAKE = { gemini: geminiProvider, groq: groqProvider, anthropic: anthropicProvider };
 
-function needKey() {
-	if (!AI_API_KEY) throw new Error(`AI_PROVIDER=${AI_PROVIDER} precisa de AI_API_KEY`);
-	return AI_API_KEY;
-}
+export const availableModels = () => AI_MODELS.filter((m) => KEYS[m.provider]);
 
-export function coachEnabled() {
-	try {
-		return getProvider() !== null;
-	} catch (err) {
-		console.error('[coach]', err instanceof Error ? err.message : err);
-		return false;
-	}
+export function getProvider(model = ''): AiProvider | null {
+	const models = availableModels();
+	const first = models.find((m) => m.id === model) ?? models[0];
+	if (!first) return null;
+	const backups = AI_PROVIDERS.filter((p) => p !== first.provider).flatMap(
+		(p) => models.find((m) => m.provider === p) ?? []
+	);
+	return withFallback([first, ...backups].map((m) => MAKE[m.provider](KEYS[m.provider], m.id)));
 }

@@ -18,7 +18,7 @@ export function geminiProvider(apiKey: string, model: string): AiProvider {
 	});
 	const path = `/${model || 'gemini-3.8-flash'}:generateContent`;
 	return {
-		async complete({ instructions, data }, history) {
+		async complete({ instructions, data }, history, { search = false } = {}) {
 			const r = await providerCall(
 				http.post<Reply>(path, {
 					systemInstruction: { parts: [{ text: instructions }, { text: data }] },
@@ -26,7 +26,9 @@ export function geminiProvider(apiKey: string, model: string): AiProvider {
 						role: m.role === 'assistant' ? 'model' : 'user',
 						parts: [{ text: m.content }]
 					})),
-					generationConfig: { responseMimeType: 'application/json' }
+					...(search
+						? { tools: [{ google_search: {} }] }
+						: { generationConfig: { responseMimeType: 'application/json' } })
 				})
 			);
 			const c = r.candidates?.[0];

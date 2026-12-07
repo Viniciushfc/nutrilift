@@ -11,23 +11,36 @@ import {
 import { retryAfterMs } from '../http.ts';
 
 export function anthropicProvider(apiKey: string, model: string): AiProvider {
-	const client = new Anthropic(apiKey ? { apiKey } : {});
+	const client = new Anthropic({ apiKey });
 	return {
-		async complete({ instructions, data }, history) {
-			const res = await call(() =>
-				client.beta.messages.create({
-					model: model || 'claude-opus-5-5',
-					max_tokens: 16000,
-					output_config: { effort: 'medium' },
-					betas: ['server-side-fallback-2026-07-01'],
-					fallbacks: 'default',
-					system: [
-						{ type: 'text', text: instructions, cache_control: { type: 'ephemeral' } },
-						{ type: 'text', text: data }
-					],
-					messages: history.map((m) => ({ role: m.role, content: m.content }))
-				})
-			);
+		async complete({ instructions, data }, history, { search = false } = {}) {
+			const messages: Anthropic.Beta.BetaMessageParam[] = history.map((m) => ({
+				role: m.role,
+				content: m.content
+			}));
+			const ask = () =>
+				call(() =>
+					client.beta.messages.create({
+						model: model || 'claude-sonnet-5-5',
+						max_tokens: 16000,
+						output_config: { effort: 'medium' },
+						betas: ['server-side-fallback-2026-07-01'],
+						fallbacks: 'default',
+						system: [
+							{ type: 'text', text: instructions, cache_control: { type: 'ephemeral' } },
+							{ type: 'text', text: data }
+						],
+						...(search && {
+							tools: [{ type: 'web_search_20260318', name: 'web_search', max_uses: 3 }]
+						}),
+						messages
+					})
+				);
+			let res = await ask();
+			for (let i = 0; i < 3 && res.stop_reason === 'pause_turn'; i++) {
+				messages.push({ role: 'assistant', content: res.content });
+				res = await ask();
+			}
 			if (res.stop_reason === 'refusal') throw new CoachError(REFUSED);
 			const text = res.content
 				.flatMap((b) => (b.type === 'text' ? [b.text] : []))

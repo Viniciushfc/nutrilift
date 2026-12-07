@@ -56,3 +56,22 @@ export async function providerCall<T>(request: Promise<{ data: T }>): Promise<T>
 		throw new CoachError(NO_ANSWER, { cause: err });
 	}
 }
+
+export function withFallback(chain: AiProvider[]): AiProvider {
+	const failed = new Set<AiProvider>();
+	return {
+		async complete(...args) {
+			let last: CoachError | undefined;
+			for (const p of chain.filter((p) => !failed.has(p))) {
+				try {
+					return await p.complete(...args);
+				} catch (err) {
+					if (!(err instanceof CoachError) || err.message === REFUSED) throw err;
+					failed.add(p);
+					last = err;
+				}
+			}
+			throw last ?? new CoachError(DOWN);
+		}
+	};
+}

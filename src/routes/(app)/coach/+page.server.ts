@@ -13,7 +13,7 @@ export const actions: Actions = {
 		const form = await request.formData();
 		const question = field(form, 'question');
 		const screen = field(form, 'screen');
-		const provider = getProvider();
+		const provider = getProvider(field(form, 'model'));
 		if (!provider) return fail(503, { question, error: 'O coach IA não está configurado.' });
 		try {
 			const label = isCoachScreen(screen) ? COACH_SCREENS[screen].label : '';
