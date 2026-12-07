@@ -1,8 +1,8 @@
 # Nutrilift
 
-App web instalável (PWA) para quem treina e quer comer de acordo com o objetivo. Você monta a dieta e a rotina de treino da semana, marca o que comeu e o que treinou, e acompanha calorias, macros, peso e carga. Um coach com IA monta dietas e treinos com números da tabela TACO e só grava quando você confirma.
+**Alimentação e treino do dia a dia num lugar só, fácil para quem está começando e rápido para quem já entende.**
 
-Feito em SvelteKit e SQLite, sem ORM, sem biblioteca de gráficos e sem framework de CSS.
+O Nutrilift é um app web instalável no celular (PWA). Com ele você monta sua dieta e seu treino, marca o que fez durante o dia e vê quanto falta para a sua meta. Se não souber por onde começar, o coach com IA monta tudo com você e explica o porquê.
 
 <p>
   <img src="docs/screenshots/mobile-hoje.png" width="230" alt="Tela Hoje no celular: calorias do dia, macros e refeições">
@@ -10,77 +10,114 @@ Feito em SvelteKit e SQLite, sem ORM, sem biblioteca de gráficos e sem framewor
   <img src="docs/screenshots/mobile-treino-do-dia.png" width="230" alt="Treino do dia no celular, com exercícios e séries feitas">
 </p>
 
-![Tela Hoje no desktop](docs/screenshots/desktop-hoje.png)
-
 ---
 
 ## Sumário
 
-- [O que o app faz](#o-que-o-app-faz)
-- [Telas](#telas)
-- [Como funciona](#como-funciona)
-- [Estrutura do projeto](#estrutura-do-projeto)
+- [A dor](#a-dor)
+- [A ideia](#a-ideia)
+- [O produto, tela por tela](#o-produto-tela-por-tela)
+- [Tecnologias](#tecnologias)
+- [Como funciona por dentro](#como-funciona-por-dentro)
+- [Estrutura de pastas](#estrutura-de-pastas)
 - [Como rodar](#como-rodar)
 - [Testes](#testes)
-- [Review do produto](#review-do-produto)
 - [Licença](#licença)
 
 ---
 
-## O que o app faz
+## A dor
 
-| Área                  | O que você faz                                                                                                                                                                                           |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Perfil e metas**    | Cadastro em 5 etapas. O app calcula IMC, TMB, gasto diário e a meta de calorias e macros pelo objetivo (perder gordura, ganhar massa, recomposição, desempenho, manter), com ritmo e peso-alvo.          |
-| **Dieta da semana**   | Monta o plano de cada dia da semana por refeição (café, almoço, lanche, jantar) e copia de um dia para outros.                                                                                           |
-| **Refeições do dia**  | A dieta do dia aparece como lista de marcar: só o que você marca como comido entra no total. O que comeu fora do plano entra como extra.                                                                 |
-| **Base de alimentos** | 597 alimentos da TACO (UNICAMP), complementados pelo USDA, com 116 medidas caseiras do IBGE ("1 unidade = 50 g").                                                                                        |
-| **Treino**            | Rotina semanal com séries, repetições e carga próprias (pirâmide, aquecimento). No treino do dia, "Fiz" registra as séries; dá para ajustar o que foi feito de verdade e somar exercícios fora do plano. |
-| **Progresso**         | Calorias por dia na semana ou no mês contra a meta, média de macros, vitaminas e minerais, peso, volume por grupo muscular e recordes de carga.                                                          |
-| **Coach IA**          | Chat em todas as telas, com voz. Monta dieta e treino, registra o que você conta ("almocei arroz e frango") e responde dúvidas com fontes. Planos esperam o seu "sim"; tudo tem "Desfazer".              |
-| **Privacidade**       | Exportar os dados (JSON) e apagar a conta. O coach não recebe nome nem e-mail.                                                                                                                           |
+Quem começa a cuidar da alimentação e a treinar esbarra sempre nos mesmos problemas:
+
+- **Não sabe quanto comer.** Calorias, proteína, carboidrato: de onde sai esse número para o _meu_ corpo e o _meu_ objetivo?
+- **Registrar cansa.** Nos contadores de calorias comuns, você busca e digita cada alimento, todo dia, em gramas. Em uma semana a pessoa desiste.
+- **Dieta e treino ficam separados.** Um app para a comida, outro para o treino, uma planilha para o peso. Ninguém vê o todo.
+- **A informação confunde.** Cada vídeo diz uma coisa, e quem não entende do assunto não tem a quem perguntar.
+
+Quem já entende sofre com o mesmo atrito: perde tempo registrando, em vez de só seguir o plano.
+
+## A ideia
+
+**Planeje uma vez, marque no dia.**
+
+1. Você monta a dieta e a rotina de treino da semana uma vez, sozinho ou com o coach.
+2. No dia, só marca: "Comi" em cada item da refeição e "Fiz" em cada exercício. Um toque.
+3. O app soma tudo e mostra quanto falta para a meta: calorias, macros, peso, volume de treino e recordes.
+
+O planejado nunca conta sozinho. Só entra no total o que você marcou como feito, então os números mostram o que aconteceu de verdade.
+
+Para quem **não entende nada**, o app calcula as metas a partir do perfil, e o coach com IA monta a dieta e o treino, responde dúvidas e ensina. Para quem **já entende**, tudo é editável: porções, séries com cargas diferentes, exercícios próprios.
 
 ---
 
-## Telas
+## O produto, tela por tela
 
-### Começo
+> Os prints usam uma conta de teste com dados fictícios.
+
+### 1. Começo: o app descobre a sua meta
+
+O cadastro tem 5 etapas curtas: dados pessoais, medidas, rotina e exercícios, objetivo e, por fim, as metas calculadas para você.
 
 | Cadastro                                          | Objetivo                                                                          | Metas calculadas                                                   |
 | ------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | ![Cadastro](docs/screenshots/mobile-cadastro.png) | ![Onboarding, etapa do objetivo](docs/screenshots/mobile-onboarding-objetivo.png) | ![Onboarding, metas](docs/screenshots/mobile-onboarding-metas.png) |
 
-### Alimentação
+Os objetivos são perder gordura, ganhar massa, recomposição corporal, desempenho e manter. Com um peso-alvo, o app estima em quantas semanas você chega lá.
 
-**Refeições do dia:** resumo fixo à esquerda e as refeições em cartões. Cada item da dieta tem o botão "comi".
+### 2. Hoje: quanto falta
+
+A primeira tela responde à pergunta do dia: quanto já comi e quanto falta. Mostra as calorias contra a meta, proteína, carboidrato e gordura, e o resumo de cada refeição. O peso do dia fica a um toque.
+
+![Tela Hoje no desktop](docs/screenshots/desktop-hoje.png)
+
+### 3. Refeições do dia: marcar com um toque
+
+A dieta do dia vira uma lista de marcar. Tocou em "Comi", o item entra no total. Se comeu algo fora do plano, você adiciona como extra. A porção pode ser ajustada quando você comeu mais ou menos.
 
 ![Refeições do dia](docs/screenshots/desktop-refeicoes.png)
 
-**Minha dieta:** o plano de cada dia da semana.
+### 4. Minha dieta: o plano da semana
+
+Cada dia da semana tem café, almoço, lanche e jantar. O total planejado aparece contra a meta, e dá para copiar um dia para os outros.
 
 ![Dieta da semana](docs/screenshots/desktop-dieta.png)
 
-**Detalhe do alimento:** a porção como uma conta (`[−] 1 [+] unidade = 150 kcal`), em medida caseira ou em gramas.
+### 5. Alimentos: medidas de casa, números de referência
+
+A base tem 597 alimentos da **TACO**, a tabela brasileira de composição de alimentos da UNICAMP, completada pelo USDA, e 116 medidas caseiras do IBGE. Você escolhe "2 unidades" ou "1 concha" em vez de pensar em gramas, e a porção aparece como uma conta: `[−] 1 [+] unidade = 150 kcal`.
 
 ![Detalhe do alimento](docs/screenshots/desktop-alimento.png)
 
-### Treino
+### 6. Treino: rotina, dia e evolução
+
+A **rotina** guarda os exercícios de cada dia da semana, com séries, repetições e carga. Cada série pode ter uma carga diferente, como na pirâmide ou no aquecimento. No **treino do dia**, "Fiz" registra as séries do plano. Dá para ajustar o que foi feito de verdade e somar exercícios fora do plano, inclusive um exercício novo digitado na hora.
 
 | Treino do dia                                                | Rotina da semana                               |
 | ------------------------------------------------------------ | ---------------------------------------------- |
 | ![Treino do dia](docs/screenshots/desktop-treino-do-dia.png) | ![Rotina](docs/screenshots/desktop-rotina.png) |
 
+O **histórico** mostra o volume da semana por grupo muscular, os treinos feitos e os recordes de carga de cada exercício.
+
 ![Histórico e recordes](docs/screenshots/desktop-historico.png)
 
-### Progresso
+### 7. Progresso: semana e mês
+
+Mostra as calorias de cada dia contra a meta, a média de macros, vitaminas e minerais, e a evolução do peso.
 
 | Semana                                                                | Mês                                                             |
 | --------------------------------------------------------------------- | --------------------------------------------------------------- |
 | ![Progresso da semana](docs/screenshots/desktop-progresso-semana.png) | ![Progresso do mês](docs/screenshots/desktop-progresso-mes.png) |
 
-### Coach IA e perfil
+### 8. Coach IA: monta, registra e ensina
 
-O coach propõe a dieta num cartão: cada refeição com as kcal contra a fatia da meta, os alimentos com gramas e kcal, e P/C/G. Nada muda até você tocar em "Aplicar" ou responder "sim".
+O coach está em todas as telas, por texto ou por voz. Ele:
+
+- **monta a dieta e o treino** a partir das suas metas ("monta uma dieta de 2.200 kcal com comida simples");
+- **registra o que você conta** ("almocei arroz, feijão e frango", "pesei 79,5", "fiz supino 3×10 com 60 kg");
+- **responde dúvidas com fontes**, para quem quer aprender ("por que proteína importa para ganhar massa?").
+
+Uma dieta proposta aparece num cartão: cada refeição com as calorias contra a sua fatia da meta, os alimentos com gramas, e P/C/G. **Nada muda até você responder "sim" ou tocar em "Aplicar".** Os registros são gravados na hora e têm "Desfazer".
 
 ![Coach com uma dieta proposta](docs/screenshots/desktop-coach.png)
 
@@ -88,73 +125,101 @@ O coach propõe a dieta num cartão: cada refeição com as kcal contra a fatia 
 | ------------------------------------------------------ | ---------------------------------------------- |
 | ![Coach no celular](docs/screenshots/mobile-coach.png) | ![Perfil](docs/screenshots/desktop-perfil.png) |
 
-> Os prints usam uma conta de teste com dados fictícios.
+### 9. Funciona sem internet
+
+Na academia sem sinal, o app continua funcionando. Você vê a dieta e a rotina da semana, o dia, o histórico e o progresso. Também marca "Comi" e "Fiz" e registra séries. Os totais e o volume mudam na hora, e tudo é enviado em segundo plano quando a conexão volta. O app se instala no celular como um app comum, pelo botão "Instalar app" no Perfil.
+
+### 10. Seus dados são seus
+
+No Perfil você exporta todos os seus dados em JSON e pode apagar a conta. O coach não recebe seu nome nem seu e-mail.
 
 ---
 
-## Como funciona
+## Tecnologias
 
-### O dia a dia
+### Por que um PWA
 
-1. **Planeje uma vez:** monte a dieta e a rotina da semana, à mão ou pedindo ao coach.
-2. **Marque no dia:** em Refeições, toque em "comi" em cada item. No Treino, toque em "Fiz" em cada exercício.
-3. **Acompanhe:** a tela Hoje mostra quanto falta para a meta. Progresso mostra a semana e o mês.
+Publicar um app nas lojas (App Store e Google Play) é um processo pesado: contas pagas de desenvolvedor, revisão a cada versão, regras de cada loja e dois aplicativos para manter. Para validar o produto rápido, o Nutrilift foi feito como **PWA**: um site que se instala no celular como um app, abre em tela cheia, tem ícone na tela inicial e funciona sem internet. Uma versão nova chega a todo mundo assim que entra no ar, sem esperar aprovação.
 
-O planejado nunca conta sozinho. Só entra nos totais, no volume e nos recordes o que você marcou como feito.
+O plano é, no futuro, transformar o Nutrilift num **app nativo em Kotlin Multiplatform**, com Android e iOS saindo do mesmo código. A versão web continua sendo a forma mais fácil de usar e testar o produto até lá.
 
-### Cálculos (`src/lib/services/metrics.ts`)
+### O que foi usado
 
-| Métrica               | Fórmula                                                                                                                |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| TMB                   | Mifflin-St Jeor                                                                                                        |
-| Gasto do dia a dia    | TMB × (fator − 1): sentado 1,4 · em pé 1,55 · trabalho braçal 1,75 (FAO/OMS)                                           |
-| Gasto dos exercícios  | MET por modalidade e intensidade (Compendium 2024) × tempo × peso                                                      |
-| Meta de calorias      | Perder: déficit de 0,5 a 1 % do peso por semana · ganhar: +150 a +500 kcal · recomposição: −10 % · nunca abaixo da TMB |
-| Proteína              | 1,6 a 2,2 g/kg conforme o objetivo (ISSN)                                                                              |
-| Gordura e carboidrato | gordura 25 % das kcal; carboidrato com o restante                                                                      |
+| Camada    | Tecnologia                                                   | Por quê                                                                                  |
+| --------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| Framework | **SvelteKit 3** + **Svelte 5** (runes)                       | Servidor e interface no mesmo projeto. Os formulários funcionam mesmo sem JavaScript.    |
+| Linguagem | **TypeScript**                                               | Tipos do banco até a tela.                                                               |
+| Banco     | **SQLite** pelo `node:sqlite`, embutido no **Node 24**       | Sem servidor de banco e sem ORM: SQL direto e migrações numeradas.                       |
+| Estilo    | **CSS puro** com variáveis                                   | Tema escuro próprio, sem framework de CSS. Fonte Archivo.                                |
+| Gráficos  | **SVG feito à mão**                                          | Sem biblioteca de gráficos.                                                              |
+| IA        | **Groq**, **Gemini** ou **Claude** (`@anthropic-ai/sdk`)     | O provedor é escolhido por variável de ambiente. O padrão é o Groq, que tem cota grátis. |
+| HTTP      | **axios**                                                    | Um cliente só, com erros padronizados.                                                   |
+| PWA       | Service worker nativo do SvelteKit + `manifest.webmanifest`  | Instalável e offline, sem dependência extra.                                             |
+| Dados     | **TACO** (NEPA/UNICAMP), **USDA FoodData Central**, **IBGE** | Números de referência para comida brasileira, com medidas caseiras.                      |
+| Testes    | **Vitest**, **Playwright**, **axe-core**                     | Unidade, ponta a ponta e acessibilidade (WCAG 2.1 AA).                                   |
+| Qualidade | **ESLint**, **Prettier**, `svelte-check`                     | Lint, formatação e checagem de tipos.                                                    |
+| Deploy    | `@sveltejs/adapter-node`                                     | Um processo Node: `node build`.                                                          |
+
+Dependências de produção: só `axios` e `@anthropic-ai/sdk`.
+
+---
+
+## Como funciona por dentro
+
+### Metas (`src/lib/services/metrics.ts`)
+
+| Métrica               | Como é calculada                                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Metabolismo basal     | Mifflin-St Jeor                                                                                                          |
+| Gasto do dia a dia    | Basal × (fator − 1): sentado 1,4 · em pé 1,55 · trabalho braçal 1,75 (FAO/OMS)                                           |
+| Gasto dos exercícios  | MET de cada modalidade e intensidade (Compendium 2024) × tempo × peso                                                    |
+| Meta de calorias      | Perder: déficit de 0,5 a 1 % do peso por semana · ganhar: +150 a +500 kcal · recomposição: −10 % · nunca abaixo do basal |
+| Proteína              | 1,6 a 2,2 g/kg conforme o objetivo (ISSN)                                                                                |
+| Gordura e carboidrato | Gordura com 25 % das calorias; carboidrato com o restante                                                                |
 
 ### Coach IA (`src/lib/server/ai`, `coach.ts`, `coachTools.ts`)
 
-O coach segue o padrão de portas e adaptadores. A porta (`provider.ts`) define uma função, `complete(prompt, mensagens)`. Os adaptadores falam com **Groq**, **Gemini** ou **Claude**, e o provedor é escolhido pela variável `AI_PROVIDER`.
+O coach segue o padrão de **portas e adaptadores**. A porta (`provider.ts`) define uma função só, `complete(prompt, mensagens)`. Cada provedor (Groq, Gemini, Claude) é um adaptador, escolhido pela variável `AI_PROVIDER`.
 
-Cada pergunta passa por duas chamadas curtas, para caber na cota gratuita do Groq:
+Cada pergunta passa por até duas chamadas curtas, para caber na cota gratuita:
 
 ```
 pergunta ──► 1ª chamada (pode pesquisar na web)
              o modelo devolve JSON: { reply, sources, actions }
              com os alimentos pelo nome: "peito de frango grelhado", 150 g
-          ──► o app busca cada nome no banco (até 6 candidatos)
+          ──► o app busca cada nome na base (até 6 candidatos)
           ──► 2ª chamada, só se houver dúvida: "qual destes é o alimento?"
           ──► o código ajusta as porções à fatia da meta de cada refeição,
-              calcula kcal e macros com os números da TACO e valida tudo
+              calcula calorias e macros com os números da TACO e valida tudo
           ──► registro (comi, pesei, treinei): grava na hora, com "Desfazer"
               plano (dieta, treino, perfil): cartão com "Aplicar" / "Descartar"
 ```
 
-- **O modelo nunca escreve números de calorias.** Os números vêm do banco, então não há valor inventado.
-- **"sim" e "não" não gastam cota:** o próprio app reconhece a resposta curta e aplica ou descarta o plano.
-- **Desfazer é seguro:** ao gravar, o app guarda as linhas antes e depois da mudança. Ele só desfaz se você não mexeu nelas depois.
-- **Limites:** 30 perguntas por usuário a cada 24 h. Quando o provedor atinge a cota, a mensagem diz quantos minutos esperar.
+- **O modelo nunca escreve números de calorias.** Ele escolhe os alimentos, e o código calcula com a base. Nenhum valor é inventado.
+- **"sim" e "não" não gastam cota.** O app reconhece a resposta curta e aplica ou descarta o plano sem chamar a IA.
+- **Desfazer é seguro.** O app guarda as linhas antes e depois de cada mudança e só desfaz se você não mexeu nelas depois.
+- **Limites.** São 30 perguntas por usuário a cada 24 h. Quando o provedor atinge a cota, a mensagem diz em quantos minutos tentar de novo.
 
-### Offline e instalação
+### Offline (`src/service-worker`, `src/lib/state/offline.svelte.ts`)
 
-Um service worker nativo guarda o app, e o app pré-carrega Hoje, as refeições e o treino do dia, a dieta e a rotina da semana, o histórico de treinos e o Progresso. Sem internet, você vê tudo isso, marca "Comi" e "Fiz" e registra séries no treino do dia: tudo fica no aparelho, os totais, as metas e o volume são recalculados na hora, e o envio acontece em segundo plano assim que a conexão permite, mesmo com sinal fraco. Histórico e recordes se atualizam depois do envio. Adicionar alimentos, editar porções e séries, mudar a rotina, registrar peso e o coach precisam de internet. O Perfil tem o botão "Instalar app", com o caminho certo para cada aparelho.
+- **Cache:** o service worker guarda os arquivos do app (cache primeiro) e as páginas e os dados (rede primeiro, com cópia no cache). Online, o app pré-carrega as telas principais: o dia, a dieta e a rotina dos 7 dias, o histórico e o progresso.
+- **Fila de ações:** "Comi", "Fiz" e "Adicionar série" vão para uma fila no `localStorage`. Hoje, Refeições e Treino do dia recalculam os totais no navegador com a fila aplicada, usando as mesmas funções puras do servidor (`dayChecklist`, `sumItems`, `dayTraining`).
+- **Envio:** a fila é enviada em ordem e em segundo plano. Se falhar com sinal fraco, o app tenta de novo a cada 15 s. Cada série leva um id gerado no aparelho (`client_id`), então um reenvio nunca duplica a série.
 
 ### Segurança
 
-- Senha com `scrypt` e sal aleatório. Sessão em cookie `httpOnly`, e o banco guarda só o hash do token.
+- Senha com `scrypt` e sal aleatório. A sessão fica num cookie `httpOnly`, e o banco guarda só o hash do token.
 - Toda consulta filtra pelo usuário da sessão, nunca por um id vindo do formulário.
-- Limite de tentativas de login.
-- Proteção CSRF nativa do SvelteKit.
-- Chaves só no servidor (`.env`, fora do git).
+- Limite de tentativas de login e proteção CSRF nativa do SvelteKit.
+- Chaves de API só no servidor (`.env`, fora do git).
 
 ---
 
-## Estrutura do projeto
+## Estrutura de pastas
 
 ```
 nutrilift/
-├── agents/spec/nutrilift-spec.md   especificação completa (regras, telas, banco)
+├── agents/spec/nutrilift-spec.md   especificação completa: regras, telas, banco
 ├── data/                           fontes da base de alimentos (TACO, USDA, IBGE)
 ├── docs/screenshots/               prints deste README
 ├── e2e/smoke.test.ts               teste de ponta a ponta (Playwright + axe)
@@ -163,35 +228,34 @@ nutrilift/
 └── src/
     ├── hooks.server.ts             sessão e proteção das rotas
     ├── service-worker/             cache offline
-    ├── routes/                     uma pasta por URL
+    ├── routes/                     uma pasta por endereço
     │   ├── cadastro/ login/ onboarding/
     │   ├── api/foods/              busca de alimentos (JSON)
     │   └── (app)/                  área logada
     │       ├── +page.svelte        Hoje
     │       ├── refeicoes/[data]/   refeições do dia
     │       ├── dieta/              dieta da semana
-    │       ├── alimentos/[code]/   detalhe e porção
+    │       ├── alimentos/[code]/   detalhe do alimento e porção
     │       ├── treinos/            dia/[data], rotina, historico, [id]
     │       ├── progresso/          semana e mês
-    │       ├── perfil/             dados, metas, exportar, apagar
-    │       └── coach/              chat com IA
+    │       ├── perfil/             dados, metas, exportar, apagar conta
+    │       └── coach/              chat com a IA
     └── lib/
-        ├── components/ui/          peças genéricas (abas, folha, navegação)
-        ├── components/features/    peças do domínio (lista de refeições, gráficos, chat)
-        ├── services/               regras puras e testadas (metas, nutrição, treino)
+        ├── components/ui/          peças genéricas (abas, folha, navegação, botão de marcar)
+        ├── components/features/    peças do produto (refeições, gráficos, chat, cartão de dieta)
+        ├── services/               regras puras e testadas: metas, nutrição, treino
+        ├── state/                  estado do navegador: fila offline, instalação do app
         ├── utils/                  datas, formatação, busca sem acento
-        └── server/
+        └── server/                 só roda no servidor
             ├── db/                 conexão, migrações SQL numeradas, consultas
-            ├── ai/                 porta e adaptadores (Groq, Gemini, Claude)
-            ├── coach.ts            fluxo da pergunta
+            ├── ai/                 porta, adaptadores (Groq, Gemini, Claude) e prompt
+            ├── coach.ts            fluxo de uma pergunta ao coach
             ├── coachTools.ts       validação, porções, gravação e desfazer
             ├── http.ts             cliente HTTP com erros padronizados
             └── auth.ts             senha e sessão
 ```
 
 As dependências seguem uma direção só: `routes → components → services → server`. O SvelteKit impede que código de `server/` chegue ao navegador.
-
-**Stack:** SvelteKit 3 · Svelte 5 · TypeScript · SQLite pelo `node:sqlite` embutido no Node 24 · CSS puro com variáveis · Vitest · Playwright. Dependências de produção: só `axios` e `@anthropic-ai/sdk`.
 
 ---
 
@@ -212,7 +276,7 @@ O banco (`data/nutrilift.db`) é criado na primeira execução. As migrações e
 | Variável        | Para quê                                                          |
 | --------------- | ----------------------------------------------------------------- |
 | `AI_PROVIDER`   | `none` (padrão, coach desligado), `groq`, `gemini` ou `anthropic` |
-| `AI_API_KEY`    | chave do provedor (obrigatória para Groq e Gemini)                |
+| `AI_API_KEY`    | chave do provedor                                                 |
 | `AI_MODEL`      | modelo; vazio usa o padrão do provedor                            |
 | `FDC_API_KEY`   | chave do USDA, só para regenerar a base de alimentos              |
 | `DATABASE_PATH` | caminho do banco (padrão `data/nutrilift.db`)                     |
@@ -224,7 +288,7 @@ Sem coach configurado, todo o resto do app funciona normalmente.
 | Comando                        | O que faz                                         |
 | ------------------------------ | ------------------------------------------------- |
 | `npm run dev`                  | servidor de desenvolvimento                       |
-| `npm run build` e `node build` | build de produção (adapter-node)                  |
+| `npm run build` e `node build` | build de produção                                 |
 | `npm run check`                | checagem de tipos                                 |
 | `npm run lint`                 | Prettier e ESLint                                 |
 | `npm test`                     | testes unitários                                  |
@@ -235,47 +299,8 @@ Sem coach configurado, todo o resto do app funciona normalmente.
 
 ## Testes
 
-- **79 testes unitários (Vitest)**, rodando num banco em memória: fórmulas de metas, porções, dieta marcada, treino, migrações, cliente HTTP, adaptadores de IA (com API falsa) e o fluxo completo do coach (pedido, escolha do alimento, confirmação, desfazer, privacidade).
-- **Teste de ponta a ponta (Playwright):** cadastro → onboarding → busca → refeição → progresso → dieta → treino → offline, com auditoria de acessibilidade **axe (WCAG 2.1 AA) em cada tela**. O teste falha com qualquer violação e confere que não há rolagem lateral em 320 px.
-
----
-
-## Review do produto
-
-Uma avaliação honesta de onde o produto está.
-
-### O que funciona bem
-
-- **Planejar uma vez, marcar no dia.** Esta é a ideia central e a mais forte. Em vez de buscar e digitar cada alimento todo dia, como na maioria dos contadores de calorias, você marca a dieta que já montou. Registrar uma refeição leva um toque.
-- **Números confiáveis.** Tudo vem da TACO, a tabela brasileira de referência, e não de cadastro feito por usuários. O coach também não inventa valores: o modelo escolhe os alimentos e o código calcula.
-- **Comida brasileira de verdade, com medidas caseiras.** "1 pão francês", "1 concha de feijão" em vez de só gramas faz diferença no dia a dia.
-- **Coach que age, mas pede licença.** Ele monta a dieta e o treino por você. Os planos esperam o "sim", os registros têm "Desfazer", e o desfazer se recusa a apagar algo que você editou depois. É um bom equilíbrio entre automação e controle.
-- **Treino sério.** Séries com cargas diferentes (pirâmide), "Fiz" com um toque, ajuste do que foi feito de verdade, volume por grupo e recordes. Atende quem faz musculação.
-- **Desktop e celular de verdade.** Não é o layout do celular esticado: no desktop há quadro da semana, cartões em grade e colunas fixas.
-- **Acessibilidade testada a cada mudança** (axe no e2e), funcionando sem JavaScript nos formulários principais.
-- **Leve:** duas dependências de produção, SQLite embutido, sem ORM. Fácil de hospedar e de entender.
-
-### Problemas encontrados ao gerar os prints
-
-1. **Alimentos sem valores aparecem com "—" nas listas.** Alguns itens da TACO não têm todos os nutrientes medidos. "Leite, de vaca, integral" não tem nenhum, e "Azeite" mostra "P — · C —". O detalhe do alimento já escreve "não informado", mas nas refeições o total do dia fica menor sem aviso. _Sugestão:_ esconder da busca os alimentos sem calorias e avisar no total quando faltar algum valor.
-2. **O botão flutuante "Coach" cobre o fim das listas no desktop.** Em Progresso, ele fica em cima do valor de Fósforo na tabela de vitaminas. _Sugestão:_ dar ao conteúdo um espaço no fim da página do tamanho do botão.
-3. **Nomes longos de exercício são cortados no quadro da semana** da Rotina ("Desenvolvimento com ha…"), sem reticências. _Sugestão:_ `text-overflow: ellipsis` e o nome completo no `title`.
-4. **Nomes da TACO são técnicos** ("Ovo, de galinha, inteiro, cozido/10minutos"). O cartão do coach já destaca o nome principal ("**Ovo**, de galinha…"); as outras telas ainda não. _Sugestão:_ usar o mesmo destaque em Refeições e Dieta.
-5. **A spec ficou para trás em dois pontos da seção do coach:** ainda mostra a interface antiga com ferramentas e diz que o histórico envia 20 mensagens (hoje são 2).
-
-### Riscos e limites
-
-- **O coach depende da cota gratuita do Groq** (200 mil tokens por dia, dividida com outro projeto que usa a mesma chave). Com uso real, a cota acaba no meio do dia. Uma chave própria ou um plano pago resolve.
-- **Vários servidores ao mesmo tempo ainda não funcionam.** O limite de tentativas de login fica na memória do processo, e o SQLite pede um servidor só. Isso está marcado no código e serve bem a um servidor único.
-- **Offline é só leitura.** Registrar refeição sem internet ainda não funciona.
-- **Sem leitor de código de barras** e sem integração com relógios. Esses são os pedidos mais comuns nesse tipo de app.
-
-### Próximos passos sugeridos
-
-1. Corrigir os itens 1 a 4 acima (são pequenos).
-2. Registro offline com fila de sincronização.
-3. Sugestões do coach a partir do histórico ("você ficou abaixo da proteína 4 dias seguidos").
-4. Leitor de código de barras para industrializados, que a TACO não cobre.
+- **84 testes unitários (Vitest)**, num banco em memória: fórmulas de metas, porções, dieta marcada, treino, fila offline, migrações, cliente HTTP, adaptadores de IA com API falsa e o fluxo completo do coach (pedido, escolha do alimento, confirmação, desfazer, privacidade).
+- **Um teste de ponta a ponta (Playwright)** no build de produção: cadastro → onboarding → busca → refeição → dieta → treino → coach → offline, inclusive marcar e criar séries sem internet e conferir o envio depois. Ele roda a auditoria de acessibilidade **axe (WCAG 2.1 AA) em cada tela**, falha com qualquer violação e confere que nenhuma tela rola para o lado em 320 px.
 
 ---
 
